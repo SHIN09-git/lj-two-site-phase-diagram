@@ -28,6 +28,12 @@ $$
 
 差值约为 $0.345874542975905$，相对降幅约为 $48.5996805228832\%$。两条路径都可以改变高度，每个位置都独立优化尺度，只有胞内相对移动的自由度不同。这里比较的是**均匀周期变形**的每原子极小极大值，不能直接用作真实材料的位错成核、局部扩散或有限温度激活能。若一开始就把整数换基的两个端点视作同一点，常值路径的能垒当然是零。
 
+![剪切能垒与胞内位移的两条连续路径](BARRIER.png)
+
+[路径数据](barrier_paths.csv) · [English figure](BARRIER-en.png)
+
+上图中绿色曲线在 $\tau=0,1,2$ 的竖线代表保持剪切不动、只改变高度的过程。中间一段沿同一路径往返。横轴是剪切坐标，不代表时间。最低能垒只比较整条路径的最高能量，不要求每一个横坐标上的能量都最小。下图的 $u,v$ 保留了原子的连续位置，没有逐点取模。
+
 ## 2. 放开胞内错位后的下界
 
 记 $f(\tau,H)=\min_w E$，由换基与反射可将 $\tau$ 折回 $t=\operatorname{dist}(\tau,\mathbb Z)$。令 $E_z=f(1/2,H_z)$，其中 $H_z=1.870005723490881785\ldots$，$E_\square=f(0,1)$。由[四类驻定形状](SHAPE-CRITICAL.md)与[剪切单调性](STACKING-LOW.md)，
@@ -119,6 +125,14 @@ $$
 ```sh
 python -B verify_phase.py --only barrier shape_axes
 uv run --no-project --with python-flint python -B shape_points.py
+```
+
+[采样脚本](barrier_paths.py)用排和的零频率项与有限个谐波独立画出路径。布拉菲路径取 481 个位置，二原子路径取 545 个位置。`P=u+tau*v`、`d=H*v`，实际位置再乘尺度 `a`。脚本检查标记端点、拼接、胞内位置梯度和能量最大值。二原子路径相邻样本的 $u,v$ 最大变化分别约 0.02610 和 0.00394。三角点处的能量增量精确为零，CSV 保留浮点舍入带来的约 $10^{-15}$ 偏差。曲线只作数值展示，连续性与全路径的最优性由上文证明。
+
+```sh
+uv run --no-project --with numpy --with scipy python -B barrier_paths.py
+uv run --no-project --with matplotlib python -B barrier_plot.py
+uv run --no-project --with matplotlib python -B barrier_plot.py --english
 ```
 
 整数换基对称性和等价能谷在晶体塑性中已有系统研究，例如 [Baggio 等的 Landau 模型](https://arxiv.org/abs/1904.03429)与[庞加莱上半平面上的晶体弹塑性](https://re.public.polimi.it/handle/11311/1135781)。本页讨论完整 12–6 对势、给定带标记端点及上述两类连续路径的极小极大值。没有把模型中的均匀路径等同于实际材料里的塑性机制，也不据此主张优先权。
