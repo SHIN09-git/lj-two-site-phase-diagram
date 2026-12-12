@@ -8,7 +8,7 @@ from flint import arb, ctx
 from height_points import evaluate
 from phase_points import certify, constants, interval, show
 
-N = 26
+N = 32
 J = 42
 
 
@@ -26,8 +26,8 @@ def power_coefficients(p, prec):
 def sums(h, d, half, p):
     """S, S_d, S_dd, S_PP, S_Pt, S_tt, S_H. Horizontal gradients vanish."""
     if not (
-        arb("2.14") < h < arb("2.18")
-        and arb(".90") < d < h / 2
+        arb("1.78") < h < arb("2.18")
+        and arb(".80") < d < h / 2
         and half in (0, 1)
         and p in (3, 6)
     ):
@@ -85,8 +85,8 @@ def sums(h, d, half, p):
                     xx -= w * w * a0
                     xt -= n * w * w * a0
     b = N + 1
-    fe = arb(16 * 2 * 4 * 6 * 9**5 * 30**2 * b**8) / 280**b
-    err = arb(0, te + fe / (1 - (arb(b + 1) / b) ** 8 / 280))
+    fe = arb(16 * 2 * 12 * 6 * 9**5 * 30**2 * b**8) / 150**b
+    err = arb(0, te + fe / (1 - (arb(b + 1) / b) ** 8 / 150))
     return [x + err for x in (v, vd, dd, xx, xt, tt, vh)]
 
 
@@ -103,8 +103,8 @@ def evaluate_end(h, d, half):
     return energy, w(1), dd, xx, w(5) - w(4) ** 2 / xx, w(6), alpha ** (-arb(1) / 6)
 
 
-def endpoint(h, half):
-    d = arb(".978") if half else arb("1.006")
+def endpoint(h, half, initial=None):
+    d = arb(initial) if initial is not None else (arb(".978") if half else arb("1.006"))
     for _ in range(12):
         r = evaluate_end(h.mid(), d, half)
         if abs(r[1]).upper() < arb("1e-29"):
