@@ -2,6 +2,8 @@
 
 **SHIN09-git** · 研究记录、计算机辅助证明与复算代码
 
+[英文预印本 · 完整相图、驻点和能垒（PDF，23 页）](output/pdf/two-site-landscape.pdf) · [稿件源文件与生成方法](paper/README.md)
+
 给定任意二维晶胞的形状，两个相同的原子应该怎样摆放，能使零温每原子势能最低？这里将胞内相对位置和整体尺度都放开，计入无限多个周期像。每个相对位置都独立优化尺度。
 
 > **Scale-relaxed planar two-site Lennard–Jones configurations.** The period lattice has basis $(1,0),(\tau,H)$ up to a positive dilation. We optimize the relative shift of its two cosets on the whole torus, using the full 12–6 potential. Two inverted shifts represent the same unlabeled structure. The notes and interval certificates document the precise scope of each result.

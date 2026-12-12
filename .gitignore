@@ -10,3 +10,4 @@ build/
 *.zip
 *.out
 *.log
+tmp/pdfs/

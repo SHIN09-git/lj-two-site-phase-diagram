@@ -1,0 +1,680 @@
+\documentclass[11pt]{article}
+\def\papertitle{A global phase diagram and energy barriers for planar two-site Lennard-Jones cells}
+\def\seriesname{TWO-SITE LANDSCAPE}
+\input{paper/shared.tex}
+\begin{document}
+\pretitle{A global phase diagram and energy barriers\\for planar two-site Lennard-Jones cells}
+
+\theo{Abstract}Take two translates of an arbitrary planar period lattice. For each relative shift we minimize the full Lennard-Jones energy over positive dilations. We prove that the minimizing shifts are either a single half-period or a single pair related by inversion. One analytic arc in reduced shape space separates the alternatives. Its only turn gives a reentrant transition at fixed horizontal offset. The splitting is continuous along the entire arc, and there are no other local minima in the shift variables.
+
+If shape can also vary, we find five nondegenerate critical orbits of the marked energy. The triangular lattice is its only local minimum. Two representations of the square have different Morse indices. We derive a sharp separation bound, classify minimax levels for paths and disks with marked periods, and show that allowing internal motion reduces a homogeneous shear barrier by about $48.60\%$. The proofs combine compactness, local bifurcation theory and interval bounds on complete lattice sums.
+
+\section{A shift problem at variable density}
+Fix $\zeta=\tau+iH$ in the upper half-plane $\HH$. In complex coordinates write
+\[
+ \Lambda=\Z+\Z\zeta,\qquad q=u+v\zeta=P+id,\qquad
+ \mathcal P=a\bigl(\Lambda\cup(\Lambda+q)\bigr),\quad a>0 .
+\]
+Here $q\notin\Lambda$. The two sites are identical. The specified period lattice may be a proper sublattice of the full translation group. Our pair potential is $r^{-12}-2r^{-6}$, with minimum $-1$ at unit separation. Both sites have the same distance list. Set
+\begin{equation}\label{eq:sum}
+ S_p=\sum_{\lambda\in\Lambda\setminus\{0\}}|\lambda|^{-2p}
+    +\sum_{\lambda\in\Lambda}|\lambda+q|^{-2p},\qquad T=S_3,\quad U=S_6.
+\end{equation}
+We count each pair once. Completing the square in $a^{-6}$ gives the per-atom energy
+\begin{equation}\label{eq:square}
+ \mathcal E=E+\frac U2\left(a^{-6}-\frac TU\right)^2,\qquad
+ E=-\frac{T^2}{2U},\qquad a_*=(U/T)^{1/6}.
+\end{equation}
+Thus different shifts can have different optimal length scales. All sums are untruncated. Local normal convergence of the complexified inverse powers away from collisions gives real analyticity. At collision the relaxed energy extends continuously by $-1/2$. Elsewhere $T^2>U$, so every shift torus has a noncolliding minimum.
+
+\lead{Scope}These are zero-temperature statements about a prescribed two-site periodicity. The barriers concern continuous spatially homogeneous paths. They give no barrier for dislocation nucleation or for unrestricted changes of periodicity.
+
+\lead{Related work}B\'etermin \cite{betermin} treats planar Bravais lattice minimization. Trav\v enec and \v Samaj \cite{zigzag} examine multi-row competitors as area varies. A separate preprint \cite{bulk} reports a sharp bulk bound for arbitrary finite point sets. We do not use that claim. Here the period shape is prescribed, the relative shift ranges over a full torus, and the scale varies with the shift. The resulting classification contains information about metastability and connecting paths.
+
+\topic{Fixed shape}{One curve for all reduced cells}
+Make a shortest nonzero period horizontal and normalize its length to one. Such a period is primitive. Complete it to a basis, subtract integer multiples of the first vector and reflect if necessary. The reduced shape domain and its center are
+\[
+ 0\le t=|\tau|\le\tfrac12,\qquad H^2+t^2\ge1,\qquad
+ c=\tfrac12(1+\zeta).
+\]
+Conversely these inequalities make the horizontal vector shortest. Vertical indices of magnitude at least two give length at least $2H\ge\sqrt3$. A reduced center may be an edge midpoint in the original basis.
+
+\theo{Theorem 1 (fixed shape)}There is a continuous function $g$ on $[H_s,H_*]$, analytic for $H<H_*$ with an analytic inverse near $H_*$, with the following properties.
+
+\textbf{Centered region.} Precisely when $H_s\le H\le H_*$ and $t\le g(H)$, the unique global minimum on $\R^2/\Lambda$ is $c$. The entire boundary is included.
+
+\textbf{Split region.} Otherwise there are exactly two minimizing shifts, one in each open half $0<d<H/2$ and $H/2<d<H$. They are negatives of each other modulo $\Lambda$, with positive definite shift Hessian. Exchanging the sites and translating identifies the two unlabelled structures. Neither is Bravais, since this would require $2q\in\Lambda$.
+
+\textbf{Local minima.} A noncolliding stationary shift has positive semidefinite Hessian if and only if it is a global minimum. Each transverse exit from the centered region gives continuous square-root splitting. There is no earlier crossing by a distinct well.
+
+\pict{phase}{1}{Reduced shape diagram. Heights above the plot remain split. At the dashed offset the exact crossing heights lie in $(1.418837519957,1.418837519958)$ and $(2.058744066181,2.058744066182)$. R is the rectangular endpoint, M the turn and S the equal-length endpoint.}
+
+\lead{Geometric consequence}At $t=0.20$ decreasing height first restores and then breaks centering. At the unique largest critical offset $t_m$ the two shifts instead meet at a single height and immediately separate. At every $t>t_m$ they stay distinct.
+
+\topic{Fixed shape}{Local bifurcation at the center}
+Use $F=2E$. At a fixed shape, derivatives are Cartesian shift derivatives unless indicated. With $\beta=U/T$ and $b=\nabla U-\beta\nabla T$, differentiation gives
+\begin{equation}\label{eq:hess}
+ \frac{\nabla F}{(T/U)^2}=\nabla U-2\beta\nabla T,\qquad
+ \frac{\nabla^2 F}{(T/U)^2}=\nabla^2 U-2\beta\nabla^2 T-\frac{2}{U}bb^\top .
+\end{equation}
+These identities also hold when the derivatives include shape. At a stationary point $b=\beta\nabla T$. At the center both shift gradients vanish individually. Write
+\[
+ J=T\nabla_q^2U-2U\nabla_q^2T=
+ \begin{pmatrix}A&B\\B&C\end{pmatrix},\qquad D=AC-B^2 .
+\]
+At $c$, $\nabla_q^2F=(T/U^2)J$. Shape derivatives of $D$ always follow the moving center. We take $\tau=t\ge0$ here.
+
+\subsection{A certified implicit curve}
+Put $H_0=547/256$. On $0\le t\le1/2,\ 55/64\le H\le H_0$, the interval tests of \file{phase_curve.cpp} certify the following statements. Appendix~\ref{sec:bounds} gives the enclosure estimates.
+\begin{itemize}\setlength\itemsep{1pt}\setlength\parskip{0pt}
+\item $A+C>0$ throughout. At $t=0$ we have $D>0$ and at $t=1/2$ we have $D<0$.
+\item At every zero, $B<0,\ D_t<0,\ T^2>3U$. The fourth-order test below is positive.
+\item At zeros, $D_H>0$ for $H\le117/64$ and $D_H<0$ for $H\ge15/8$. All simultaneous zeros of $D,D_H$ have $D_{HH}<0$.
+\end{itemize}
+Every crossing at fixed height goes down in $t$, so there is precisely one zero $g(H)$. Since $g'=-D_H/D_t$ and $g''=-D_{HH}/D_t<0$ at any turn, there is exactly one turn. The lower arc meets $t=\sqrt{1-H^2}$ just once by opposite monotonicity and the endpoint signs below. The upper arc continues past $H_0$ by Section~\ref{sec:tall}.
+
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Landmark & Coordinate & Certified open interval\\ \midrule
+R & $H_*$ & $(2.13840521416777063969,\,2.13840521416777063970)$\\
+M & $H_m$ & $(1.8523468637271,\,1.8523468637272)$\\
+  & $t_m$ & $(0.256495219767947038,\,0.256495219767947039)$\\
+S & $t_s$ & $(0.1308734784969292,\,0.1308734784969293)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $H_s=\sqrt{1-t_s^2}\simeq0.9913990783867583$. The brackets use \file{phase_points.py} and \file{height_points.py}. Their sign tests are separate from the covering proof. For the turn, one first brackets $g$ at two heights and checks the signs of $D_H$ there. An upper support for $t_m$ follows by evaluating $D$ on the proposed upper offset at the midpoint height and bounding the change by the interval for $D_H$ times the height increment. The equal-length endpoint uses the signs of $D(t,\sqrt{1-t^2})$. These tests establish location. Counting the wells requires a separate exclusion in shift space.
+
+
+\conttopic{Fixed shape}{Why the splitting is continuous}
+At a zero of $D$ on the lower arc, $A,C>0$. Let $V$ be $(-B/A,1)$ or $(1,-B/C)$ and write $T_j,U_j$ for directional derivatives of order $j$ along $V$. At the center all odd derivatives vanish and $TU_2=2UT_2$. Expanding $-T^2/U$ gives
+\begin{equation}\label{eq:four}
+ \partial_V^4F=\frac{T}{U^2}\left(TU_4-2UT_4-3T_2U_2\right)>0 .
+\end{equation}
+The sign is checked with the other tests in Section 3.1. Eliminate a variable of positive curvature by solving its stationarity equation. Its solution is odd in the remaining coordinate $s$ by inversion about $c$. The reduced function is even, with second derivative $(T/U^2)D/A$ when eliminating the first coordinate. Its fourth derivative at criticality is \eqref{eq:four}. Indeed the tangent vector is in the Hessian kernel and the second derivative of the eliminated coordinate vanishes.
+
+Divide the reduced derivative by $s$. This gives an analytic equation in $w=s^2$. At criticality its $w$ derivative is $\partial_V^4F/6>0$, while its $t$ derivative has the sign of $D_t<0$. The implicit function theorem yields
+\[
+  s^2=(t-g(H))\,b_0(t,H),\qquad b_0>0 .
+\]
+The two nonzero roots on the right have strictly positive second derivative after reduction, hence positive definite Hessian. The center remains a strict minimum on the curve. At fixed $t=t_m$ the factor $t_m-g(H)$ has a double zero, so the distance to the center is of order $|H-H_m|$. Near the rectangular endpoint the analogous transverse parameter is height.
+
+\section{From local to global on the finite rectangle}
+We first count stationary shifts with positive semidefinite Hessian and $F\le-3$ on the full auxiliary rectangle of Section 3.1, including its unreduced part. Call these candidates. Every global minimum is a candidate. To see this, choose
+\[
+ P=\tfrac12,\qquad
+ d=\min\left(\frac{H^2-t(1-t)}{2H},\frac{\sqrt3}{2}\right),\qquad
+ r=\sqrt{1/4+d^2}.
+\]
+Here $0<d\le H/2$ and $r\le\min(1,H)$. The nearest shifted row supplies two atoms at distance $r$. In the next shifted row the nearest squared distance is $(1/2-t)^2+(H-d)^2\ge r^2$, with equality if the first expression for $d$ is active. If the second is active, $r=1$ and two background atoms are equally close. No other row is closer. Scaling by $1/r$ gives at least three interactions at the pair minimum, all others strictly negative.
+
+\lead{Collision exclusion}For a sublattice of spacing at least $\sigma$, a disk of radius $R$ contains at most $(1+2R/\sigma)^2$ sites. Integration against $6R^{-7}$ from $u$ to infinity bounds the inverse sixth powers of sites at distances at least $u$ by
+\[
+ B_\sigma(u)=u^{-6}+\frac{24}{5\sigma}u^{-5}+\frac{6}{\sigma^2}u^{-4}.
+\]
+For $\sigma=55/64$, a shifted neighbor within $r_0=5/16$ gives $T/\sqrt U\le1+r_0^6[B_\sigma(\sigma)+B_\sigma(\sigma-r_0)]<1.26$. This excludes a uniform neighborhood of collision.
+
+\conttopic{Fixed shape}{Two overlapping covers of shift space}
+For the interval calculation only, invert to $0\le d\le e=H-d$ and reflect horizontally to
+\[
+ x=P\bmod1\in[0,1/2],\quad z=(P-\tau)\bmod1\in[0,1],\qquad
+ t=\dist(x-z,\Z).
+\]
+The two nearby translated rows are $(m+x,d)$ and $(m+z,-e)$. Derivatives still test the full shift torus, even on a folding boundary. At a stationary point \eqref{eq:hess} reduces, up to a positive factor, to
+\[
+ M=\nabla_q^2 U-2\beta\nabla_q^2 T-\frac{2\beta}{T}\nabla_q T\nabla_q T^\top .
+\]
+\lead{Outer cover}The program \file{phase_exterior.cpp} starts from
+\[
+  (x,d,z,e)\in[0,1/2]\times[0,9/8]\times[0,1]\times[3/8,19/8].
+\]
+It intersects with $d\le e$ and $55/64\le d+e\le H_0$. A box is handed to the center calculation only if it is wholly within
+\begin{equation}\label{eq:small}
+ |x-z|\le5/16,\qquad
+ \max(|x+z-1|,|d-e|)/2\le\min(1/16,H/24).
+\end{equation}
+Otherwise the tests exclude collision neighborhoods, $T^2<3U$, a nonzero component of $\nabla_q U-2\beta\nabla_q T$, or a negative diagonal entry or determinant of $M$. Any remaining box must certify $3<T^2/U<13/2$, $M\succ0$, $0<d<e$, and exclusion of the square parameter $(t,H)=(0,1)$. The last test uses $1\notin d+e$ or $0<|x-z|<1$. Undecided boxes are bisected.
+
+\lead{Center cover}In \eqref{eq:small} write $(X,Y)=((x+z-1)/2,(d-e)/2)$, reflecting $X$ if needed to take $\tau\ge0$. Use both charts $(X,Y)=sV$, with $V=(r,1)$ after possibly interchanging axes, $|r|\le1$. Set $w=s^2$, $a_1=\nabla_q T/s$, $a_2=\nabla_q U/s$. These vectors are analytic in $w$ at zero. With primes denoting $w$ derivatives set
+\[
+ p=a_2'-2\beta a_1'-(\beta/T)(V\cdot a_1)a_1 .
+\]
+At a noncentral stationary point $a_2-2\beta a_1=0$. Since $\nabla_q^2T\,V=a_1+2wa_1'$ and likewise for $U$, we have $MV=2wp$. In the unit-determinant basis $((1,0),V)$,
+\begin{equation}\label{eq:rad}
+ \det M=2w\left[M_{11}(r p_1+p_2)-2wp_1^2\right].
+\end{equation}
+The program \file{phase_radial.cpp} excludes the divided equation or verifies positivity of both $M_{11}$ and the bracket, $3<T^2/U<13/2$, $t>0$ and $r>0$. The last two exclude the square cell and a solution on the midline. We use positive definiteness only for $w>0$. Removing $2w$ is essential for a uniform test arbitrarily close to splitting.
+
+
+\subsection{Continuation of the candidate count}
+Off $D=0$ the noncentral count is locally constant. Fractional coordinates give a fixed compact torus. A limiting candidate cannot collide, or converge to the center by the implicit function theorem there. Each remaining limit is isolated, persists, and satisfies the cutoff strictly. Thus there is no accumulation or loss. Starting at the square, move along $t=0$ and then in $t$ at fixed height. There are no noncentral candidates before the crossing, or at it by persistence. Just beyond it the two local roots exhaust the count by compactness. They persist to $t=1/2$ and are equally deep by inversion.
+
+\begingroup\setlength{\parskip}{3pt plus 1pt minus .5pt}
+\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}
+\topic{The unbounded end}{The sharp uniform height}\label{sec:tall}
+For $H\ge H_0$ use candidates with $F\le-4$. At $a=1,\ q=1/2+i\sqrt3/2$ four neighbors have distance one and all others are farther, giving $\min F<-4$. For a row at distance $y$, integration bounds its inverse sixth powers by $2y^{-6}+(12/5)y^{-5}$. Let
+\[
+ L(y)=4\zeta_{\rm R}(6)y^{-6}+(24/5)\zeta_{\rm R}(5)y^{-5},
+\]
+where $\zeta_{\rm R}$ denotes the Riemann zeta function. If $d\ge2$ in the folded half, merging the two sequences of row distances on each side gives $T\le2\zeta_{\rm R}(6)+L(2)<213/80$, while $U\ge2$. For $d\le1/2$ the largest term in $T$ is at least 8. Removing the two closest terms of that row leaves at most
+\[
+ R=3\zeta_{\rm R}(6)+(2/3)^6+(2/3)^5/5+L(2)+L(13/8)<4.2.
+\]
+The two off-row families have distance bounds $2|n|$ and $13|n|/8$. Hence $T/\sqrt U\le\sqrt2+R/8<2$. Every candidate has $1/2<d<2$.
+
+\subsection{An outer cover and a starting height}
+The test \file{height_global.cpp} covers $x,z$ as before, $1/2\le d\le2$ and $e\in[1,3]$ or $e\in[3,\infty)$, keeping $d\le e,\ H\ge H_0$. The center calculation receives only boxes inside
+\begin{equation}\label{eq:top}
+  H_0\le H\le69/32,\quad t\le1/16,\quad |X|,|Y|\le1/16 .
+\end{equation}
+All remaining candidates satisfy $F<-4,\ d<e,\ M\succ0$. When $e\ge3$ they lie in $|P-1/2|\le1/32$ modulo one and $27/32\le d\le29/32$. Throughout this last rectangle with $e\ge3$, the full Hessian \eqref{eq:hess} is positive definite, without assuming stationarity. At $H=6$ every folded candidate has $e\ge3$, so strict convexity and existence give exactly one candidate there.
+
+\subsection{The small cap}
+In \eqref{eq:top}, \file{height_center.cpp} checks
+\[
+ 0<A<9.25,\qquad B_t<-68,\qquad C_{tt}<970,\qquad C_H<0 .
+\]
+By reflection $B(H,0)=C_t(H,0)=0$. With $K=C-B^2/A$, integration yields
+\[
+ K(H,t)\le C(H,0)+(485-68^2/9.25)t^2 .
+\]
+The coefficient is strictly negative. The bracket for $H_*$ tests opposite signs of $C(H,0)$. At all $H\ge H_*$ within the cap, except the rectangular endpoint itself, the center has negative curvature.
+
+\subsection{Connecting to the finite rectangle}
+On the shorter range $H_0\le H\le1095/512,\ t\le1/16$ the sharper intervals are
+\[
+\begin{gathered}
+ 7.5<A<8.625,\quad -96<B_t<-86,\quad C_{tt}<768,\quad -460<C_H<-350,\\
+ A_t<10,\qquad A_H<0,\qquad |B_H|<130 .
+\end{gathered}
+\]
+Since $|B/A|\le12.8t\le0.8$, these imply $K_H<-350+2(0.8)130<0$ and
+\[
+ K_t\le (768-2\cdot86^2/8.625+10\cdot12.8^2/16)t<0\quad(t>0).
+\]
+The same integration gives $K(H_0,1/16)<0<K(H_0,0)$. The cap and lower arc agree at $H_0$ by $D=AK=0$. Here $g(H_0)\simeq0.03372349$.
+
+\conttopic{The unbounded end}{A second divided equation}
+At $t=0$ the cap has the expansion $H=H_*-\gamma t^2+O(t^4)$, where $\gamma=K_{tt}/(2K_H)>0$ by the preceding estimates. Thus $t=g(H)$ has a square-root endpoint, although the arc is analytic in $t$.
+
+For the divided radial test now set $W=T\nabla U-2U\nabla T$, $G(w)=W(sV)/s$ and $J_q=D_qW$. At the center $J_q=J$. The program excludes every zero of $G$ for $V=(1,r)$. For $V=(r,1)$ every possible zero satisfies
+\[
+ T^2>4U,\qquad (J_q)_{11}>0,\qquad
+ (J_q)_{11}(rG'_1+G'_2)-2w(G'_1)^2>0 .
+\]
+Here $|r|\le1$ and $0\le w\le1/256$. At stationarity $J_q$ is symmetric and $J_q V=2wG'$, so the same determinant argument as \eqref{eq:rad} proves strict positivity for $w>0$. There is no noncentral candidate on the midline. At $K=0$, $V=(-B/A,1)$ gives $V\cdot G'(0)>0$ and $\partial_V^4F=6(T/U^2)V\cdot G'(0)>0$. Section 3.2 applies with $H$ as transverse coordinate.
+
+Starting from $H=6$, the count stays at two on the full torus until the center becomes marginal, if it does. At that height any other candidate would persist upwards, contradicting the two local branches. Below it no noncentral candidate remains. This proves the classification for all heights, since reduction never requires $H<\sqrt3/2$. Equality at the rectangular endpoint makes $H_*$ the least possible uniform threshold.
+
+
+
+
+\section{Ruling out higher local minima}
+We now show that all positive semidefinite stationary shifts of a reduced cell satisfy the same energy cutoffs used to count global minima.
+
+\lead{A radial descent test}Let the closest atom belong to the shifted coset, at distance $r$. Move that coset radially outwards. All other distances $R_i>r$ have $R_i'\le1$. Put $a_i=(r/R_i)^6,\ A_1=\sum a_i,\ A_2=\sum a_i^2$. Then $a_i'>0$ and
+\[
+ \frac12\frac{\dd}{\dd r}\log\frac{T^2}{U}
+ =\sum_i a_i'\left(\frac1{1+A_1}-\frac{a_i}{1+A_2}\right).
+\]
+Since $r^6\beta=(1+A_2)/(1+A_1)$, it suffices to check $r<\sigma\le\min R_i$ and $\beta\sigma^6>1$ to obtain strict descent. Uniformly, if $r\le r_0=29/64$ the disk bound gives
+\[
+ (1+A_1)\max a_i
+ \le [1+r_0^6(B_1(1)+B_1(1-r_0))]
+       (r_0/(1-r_0))^6<0.925 .
+\]
+This excludes all stationary shifts in that collision neighborhood. It will also be useful with shape free.
+
+\subsection{Distant rows}
+Let $R_p(x,y)=\sum_m((m+x)^2+y^2)^{-p}$. For $d\ge2$, every translated row has $y\ge2$. The Fourier bound in Appendix~\ref{sec:bounds}, with $l=2p-1$, gives
+\[
+ \left|\frac{R_{p,yy}}{c_p l(l+1)y^{-l-2}}-1\right|
+ \le\frac{2e^{-z}P_{p-1}(z)[(l+z)^2+l]}
+ {l(l+1)(1-2^{p+1}e^{-z})}<0.05,\qquad z=4\pi.
+\]
+Indeed each numerator term decreases for $2\pi k y\ge4\pi$ and the ratio bound uses powers of $k$ of degree at most $p+1$. The right sides are below $0.005$ and $0.031$ for $p=3,6$. Thus each $R_{3,yy}>0$ and $R_{6,yy}/R_{3,yy}<0.1$. Since $T\le213/80$ and $U\ge2$, \eqref{eq:hess} gives strictly negative vertical curvature.
+
+\endgroup
+\conttopic{All stationary shifts}{Exclusion above the counting cutoffs}
+For all remaining shapes and shifts, \file{wells.cpp} covers the following boxes with $d\le e$, $t=\dist(x-z,\Z)$ and $t^2+H^2\ge1$. The phases range over $0\le x\le1/2$ and $0\le z\le1$.
+\begin{center}\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Height & $d$ & $e$ & Required $T^2>kU$\\ \midrule
+$H\le H_0$ & $[0,9/8]$ & $[3/8,19/8]$ & $k=3$\\
+$H\ge H_0$ & $[0,2]$ & $[1,3]$ & $k=4$\\
+$H\ge H_0$ & $[0,2]$ & $[3,\infty)$ & $k=4$\\
+\bottomrule
+\end{tabular}
+\end{center}
+A box passes if it lies outside the domain, passes the strict energy test, or cannot contain a positive semidefinite stationary point. For the latter conclusion use radial descent, a nonzero gradient component or a negative diagonal entry or determinant of $M$. For radial descent the program tries the nearest atom of either adjacent row. The lower bound for all other distances is the minimum of one, $H+d$, the other row's nearest distance and the selected row's second distance. The latter uses $1-\dist(x,\Z)$ or $1-\dist(z,\Z)$ for the horizontal component.
+
+This exhausts the reduced domain and proves Theorem 1. Formula \eqref{eq:square} shows that including scale among the variables cannot introduce additional local minima. In the coordinates $(q,a^{-6}-T/U)$ the extra term has a single positive quadratic direction at stationarity. The same argument applies with free shape.
+
+\lead{Interpretation}Within the shift torus there is no metastable intermediate branch. The theorem does not guarantee convergence of a particular algorithm, which can still stop at a saddle or at a numerically flat point.
+
+
+\section{Critical points with shape free}
+\theo{Theorem 2 (full critical orbits)}Retain the specified period sublattice and allow integer basis change, reflection, exchange of the sites and lattice translation of the shift. Up to these equivalences there are exactly five stationary points of the energy in shape, shift and scale, after removing rigid motions. All are nondegenerate. The table gives the full index and, in parentheses, the index on the shift torus at fixed shape. An index counts strictly negative Hessian eigenvalues.
+
+\begin{center}\small
+\begin{tabular}{@{}llllrr@{}}
+\toprule
+Representative & $t$ & $H$ & $(P,d)$ & $E$ & Index\\\midrule
+Triangular & $0$ & $\sqrt3$ & $(1/2,\sqrt3/2)$ & $-3.38212348$ & $0\ (0)$\\
+Staggered & $1/2$ & $H_z$ & $(1/2,d_z)$ & $-3.01631733$ & $1\ (0)$\\
+Square C & $0$ & $1$ & $(1/2,1/2)$ & $-2.67044279$ & $1\ (0)$\\
+Square V & $0$ & $2$ & $(0,1)$ & $-2.67044279$ & $2\ (1)$\\
+Honeycomb & $1/2$ & $\sqrt3/2$ & $(1/2,\sqrt3/6)$ & $-1.81615398$ & $2\ (0)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\conttopic{Critical orbits}{Two kinds of square cell}
+\pict{stationary}{2}{The two colors locate the cosets of the specified period lattice. The species are identical. The shaded parallelogram is one period cell. The scales are chosen for visibility.}
+
+Write $\Tr,\Ez,\Sq,\Eh$ for the four distinct values in increasing order. The two square configurations have the same infinite point set at optimal scale. The diagonal sublattice C has square shape, whereas V has a rectangular cell of aspect ratio two. V admits an unstable alternating row displacement. Its extra negative mode is absent if one first minimizes in the shift variables. The staggered saddle has $H_z\simeq1.87000572349088$, $d_z\simeq0.87724213659465$ and $e_z=H_z-d_z$. Its short and long gaps are different.
+
+For the honeycomb, split a unit triangular lattice into three cosets of an index-three triangular sublattice of spacing $\sqrt3$. The two nontrivial cosets contribute equally to each sum by inversion. Retaining just one of them gives
+\[
+ S_p^{\rm h}=\tfrac12(1+3^{-p})S_p^\triangle,\qquad
+ \Eh=\frac{(1+3^{-3})^2}{2(1+3^{-6})}\Tr=\frac{196}{365}\Tr.
+\]
+
+\subsection{Removing the high end in four variables}
+Locally $(x,d,z,e)$ are independent coordinates. In this section $d\le e$. When $H\ge H_0$ we claim that $\beta e^6>1$ for \emph{every} shift. Every row moving under an increase in $e$ has distance $y\ge e$ and moves outwards. By \eqref{eq:hess}, with $\beta$ fixed at the point of differentiation,
+\[
+ \partial_y(r^{-12}-2\beta r^{-6})=12y r^{-8}(\beta-r^{-6}),\qquad r^2=X^2+y^2.
+\]
+Thus $E_e>0$. By symmetry both gap derivatives are positive at equal gaps.
+
+First $\beta>1/2$. In $U-T/2$ the two unit background neighbors give 1. The four closest terms of each adjacent shifted row contribute at least $-1/16$ each. For the rest the sixth-power sum is bounded by
+\[
+ 6(\zeta_{\rm R}(6)-1)+8\,2^{-6}\zeta_{\rm R}(6)
+          +(48/5)2^{-5}\zeta_{\rm R}(5)<1 .
+\]
+The three horizontal tails give the first term. The other terms bound groups of four rows at distances at least $2n$. This suffices for $e\ge9/8$. If $e\le9/8$, both gaps lie in $[1,9/8]$. Remove the two adjacent rows and call the remaining sixth-power sum $T_b$. With $\gamma=(2/H_0)^6\ge e^{-6}$, a $32\times16$ interval test in \file{critical.cpp} verifies
+\[
+ 1+R_6(x,y)-\gamma\bigl(R_3(x,y)+T_b/2\bigr)>1/32
+\]
+for $0\le x\le1/2$, $1\le y\le9/8$, bounding $T_b$ uniformly. Applying it twice and using $U_b\ge2$ gives the claim.
+
+\linespread{1.065}\selectfont
+\conttopic{Critical orbits}{Isolation in the compact region}
+The radial criterion of Section 6 excludes stationary points up to radius $29/64$. Use the outer box in Section 4.1 with reduction imposed. The test \file{critical.cpp} rejects boxes outside the domain, boxes in the collision neighborhood, and boxes where $\beta e^6>1$, a shift gradient component or a full gradient component excludes stationarity. Only the following five closed neighborhoods remain. A row is centered at $(x,\widehat d,z,\widehat e)$, using periodic copies for horizontal coordinates. All four radii are $r$. The last columns are the two block indices.
+\begin{center}\small
+\begin{tabular}{@{}lccrrccc@{}}
+\toprule
+ & $x$ & $z$ & $2^{20}\widehat d$ & $2^{20}\widehat e$ & $r$ & $X$ & $Y$\\ \midrule
+Triangular & $1/2$ & $1/2$ &908093 &908093 &$2^{-9}$ &0&0\\
+Staggered & $1/2$ & $0$ &919855 &1040988 &$2^{-8}$ &1&0\\
+Square C & $1/2$ & $1/2$ &524288 &524288 &$2^{-11}$ &0&1\\
+Square V & $0$ & $0$ &1048576 &1048576 &$2^{-8}$ &2&0\\
+Honeycomb & $1/2$ & $0$ &302698 &605396 &$2^{-12}$ &1&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Let $X,Y$ be the $(x,z)$ and $(d,e)$ blocks of the right-hand side of the Hessian identity \eqref{eq:hess}. At half-integer horizontal phases, including integers, the horizontal gradient and mixed block vanish by simultaneous reflection. Throughout each box every symmetric matrix in each interval block is invertible with the listed index. For the horizontal gradient, compare a zero with the half-integer center at the same gaps. Integrating the Hessian along the segment gives a positive scalar times a weighted average of matrices in $X$, still invertible. Hence the phases agree. Applying the same argument to $Y$ gives uniqueness of the gaps.
+
+\lead{Existence}On the central phases write $y=(d,e)$, $y_0=(\widehat d,\widehat e)$, $Q=[-2^{-15},2^{-15}]^2$. For an interval Hessian $L$ of $E$ on $y_0+Q$ and a numerical preconditioner $P_0$, the program checks $\det P_0\ne0$ and
+\[
+ -P_0\nabla_y E(y_0)+(I-P_0L)Q\subset (23/128)Q .
+\]
+The map $y\mapsto y-P_0\nabla_y E(y)$ has a fixed point in this square. Four exact representatives are stationary by rotational symmetry of the force and stress and zero dilation derivative. For the honeycomb, fixing an occupied site gives threefold rotational invariance. At the square and triangle the full point set has fourfold and sixfold rotational symmetry respectively. Thus the vector force is zero and the symmetric stress is scalar even when the smaller period group is specified. Each exact representative belongs to its listed box. The fifth is the isolated staggered root. Sharper root and energy brackets follow by the row expansion in \file{shape_points.py}. The shift directions in the two blocks are $(1,1)$ and $(1,-1)$, whose quadratic signs give the parenthesized indices.
+
+\lead{Global conclusion}Reduce every tall cell by decreasing the larger gap, then both together once equal, until $H=H_0$. This strictly lowers energy. On the remaining compact region the collision value cannot minimize. Every global minimum must be stationary in the unrestricted coordinates. Only the triangular orbit has index zero, so it is also the unique local minimum up to the stated equivalences.
+
+
+\topic{Geometric bounds}{A sharp separation threshold}
+Let $\ell$ be the shortest period of the specified lattice. The distance between the two cosets, divided by $\ell$, is $\delta=\dist(q,\Lambda)/\ell$. It is continuous even at a tie of nearest sites or shortest periods.
+
+\theo{Theorem 3}If $\delta\le1/\sqrt2$, then $E\ge\Sq$, with equality only at square C. No larger constant suffices. The energy inequality holds at every scale, with equality requiring the optimal scale.
+
+\lead{On the boundary}Normalize $\ell=1$. Take a nearest translated site as representative and reflect so $0\le x\le1/2,\ d\ge0$. Then
+\[
+ d=\sqrt{1/2-x^2}\in[1/2,1/\sqrt2],\qquad e=H-d\ge1/2 .
+\]
+In fact $H\ge\sqrt3/2>d$ and the other adjacent row has a site at horizontal distance at most $1/2$. Relax the nearest-site requirement altogether and minimize on the larger set $|x|\le1/2,\ z\in\R/\Z,\ e\ge1/2$ with $d$ prescribed by this formula. For $H\ge H_0$ we have $e>d$ and $E_e>0$ by Section 7.2. Thus a minimum exists on a compact part. Reflecting $(x,z)$ simultaneously, we may take $x\ge0$.
+
+At a minimum $\partial_z E=0,\ E_e\ge0,\ G=E_x-(x/d)E_d\le0$, with equality in the second test if $e>1/2$ and in the third if $x<1/2$. The latter includes zero by the unfolded domain. The cover \file{distance.cpp} bisects $[0,1/2]\times[0,1]\times[1/2,5/2]$ in $x,z,e$. It certifies $H>H_0$, $E>-2.67>\Sq$, failure of a necessary derivative condition, or containment in the closed radius $2^{-11}$ box about C in all four variables.
+
+On that last box the interval tests give
+\[
+ \nabla^2_{x,z}E\succ64I,\qquad
+ \nabla^2_{d,e}E+\diag(64,0)\succ0 .
+\]
+Write $a_0=1/2-x$ and $b_0=d-1/2$. Since $b_0+b_0^2=a_0-a_0^2$, we have $0\le b_0\le a_0$. Moving from the central phases to $(x,z)$ at fixed gaps costs at least $32(a_0^2+(z-1/2)^2)$, by vanishing horizontal gradient at the center phases. Changing the gaps from C at these phases costs at least $-32b_0^2$. Both estimates are strict for nonzero moves. Their sum proves the boundary assertion.
+
+\lead{Inside}At large height lower the larger gap at fixed nearest representative to $H_0$. The original horizontal remains shortest and the chosen distance does not grow. Thus the constrained minimum is attained. In the strict interior it would be a full local minimum. Theorem 2 excludes this because the triangle has $\delta=1$. Finally, along rectangular centers just above $H=1$ the energy decreases by the negative equal-gap mode at C, while $\delta=\sqrt{1+H^2}/2\downarrow1/\sqrt2$ as $H\downarrow1$. This proves sharpness.
+
+\lead{Consequence for a unit period}With a shortest period normalized to one, every configuration of energy below $\Sq$ has a unique shortest direction up to sign. Indeed a tie would imply $H\le1$, so the closer of the two shifted rows would give $\delta^2\le(1+H^2)/4\le1/2$. The same estimate excludes every $H\le1$ in a shortest basis. It also shows that both adjacent gaps exceed $1/2$ in the open sublevel.
+
+\topic{Geometric bounds}{Two phase coordinates and their barriers}
+Return to an arbitrary horizontal primitive period of length one. Write $x=P,\ z=P-\tau$ and $d+e=H$ with $d,e\ge0$. Horizontal phases may now be real, without reduction. The energy is periodic separately in $x,z$ and is unchanged by exchanging $(x,d)$ and $(z,e)$. At fixed phases the gaps may vary independently.
+
+\theo{Proposition 4}For every noncolliding configuration,
+\begin{align}
+ z\in\Z&\quad\Longrightarrow\quad E\ge\Ez,\label{eq:gate}\\
+ x,z\in\Z&\quad\Longrightarrow\quad E\ge\Sq.\label{eq:corner}
+\end{align}
+In \eqref{eq:gate} equality requires $x\equiv1/2,\ d=d_z,\ e=e_z$. In \eqref{eq:corner} it requires $d=e=1$. The analogous statement holds with the phases exchanged.
+
+\lead{Proof for one phase}If $H<1$ and the horizontal is shortest, then $\delta^2\le(1+H^2)/4$. If a shortest period of length $\ell$ has vertical index of magnitude at least two, the translated vector of length $e$ gives $\delta\le1/2$. In the remaining case $\ell^2=t^2+H^2$ with $t=\dist(\tau,\Z)$. The smaller of $e^2$ and $t^2+(H-e)^2$ is at most $\ell^2/2$. Indeed either $H\le\ell/\sqrt2$, or the increasing and decreasing functions cross at $e=\ell^2/(2H)<\ell/\sqrt2$. Theorem 3 gives $E\ge\Sq>\Ez$.
+
+For $H\ge1$ we can use the slightly larger range $H\ge55/64$. Cut off high cells by decreasing the farther gap as before. The program \file{sections.cpp} covers $0\le x\le1/2,\ z=0,\ 0\le d,e\le9/4$ intersected with $55/64\le H\le H_0$. Near collisions Section 4 applies. Otherwise the program proves $E>-3$, excludes a constrained minimum by a nonvanishing free derivative, or reaches the staggered box of Section 7.3. The gradient exclusion is used only off the lower boundaries $d=0,\ e=0,\ H=55/64$. In the staggered box $E_{xx}>0$ and the vertical block is positive definite. First move to $x=1/2$ and then to the stationary gaps. Each nonzero step strictly lowers the energy by convexity.
+
+\lead{Proof for two phases}At $H\le1$ the vertical period is shortest after subtracting integer shear, and $\delta\le1/2$. Above it a minimum exists by the high-cell argument and exclusion of collision. The gaps are interior and horizontal derivatives vanish by reflection. Among the full stationary points of Theorem 2 the only possibility with these phases and $H>1$ is V. This gives \eqref{eq:corner}.
+
+\lead{Low-energy coordinates}Below $\Ez$ neither phase can cross an integer. In a shortest basis neither gap can vanish below $\Sq$. These facts will detect the components of marked sublevels.
+
+There is a distinction between the two uses of a horizontal period. In Theorem 3 we normalize a shortest vector. In Proposition 4 the direction can be prescribed even if that vector is very long. For example, with $z=0$ the vector from the adjacent row is vertical and has length $e$, so its length alone can exclude low energy when the period choice is poor.
+
+
+\topic{Marked paths}{A shear with and without internal motion}
+For paths retain the marked basis and use continuous, unwrapped shift coordinates in
+\[
+  \mathcal M=\HH\times(\R^2\setminus\Z^2),\quad w=(u,v),\quad q=u+v\zeta .
+\]
+Integer changes of basis and translations act by symmetries. A path must retain its marks. In particular, the endpoint data specify the motion of the second atom relative to a chosen copy of the first. Even lattice-equivalent endpoints may require a positive barrier. Let $w_0=(1/2,1/2)$. The endpoints
+\[
+ (i\sqrt3,w_0),\qquad(2+i\sqrt3,w_0)
+\]
+represent the same triangular point set. The second period has moved by two horizontal periods. For a continuous path between these endpoints take the largest $E-\Tr$ along it. By \eqref{eq:square} the infimum is unchanged if scale can move freely.
+
+\theo{Theorem 5 (homogeneous slip)}Restricting the point set to Bravais lattices gives minimum peak $\Sq-\Tr\simeq0.711680693$. Allowing all marked two-site configurations gives $\Ez-\Tr\simeq0.365806150$. Both values are attained.
+
+\pict{shear}{3}{Two paths realizing the peaks. The vertical segments at integer shear adjust the two row gaps. The curves are illustrations. The inequalities in Sections 8--11 certify the peaks.}
+
+\lead{Bravais paths}Continuity and $2w\in\Z^2$ keep $w=w_0$. A primitive basis of the point set is $1,\omega=(1+\zeta)/2$. Its real part must cross 1, giving a rectangular Bravais lattice. Normalize this rectangle to sides $1,y$ with $y\ge1$. In its diagonal index-two sublattice the shortest period has length $\min(2,\sqrt{1+y^2})$ and a shift of length one works. Thus $\delta\le1/\sqrt2$ and Theorem 3 applies. For the upper bound take $\omega=1+e^{i\phi}$ with $\phi$ decreasing from $2\pi/3$ to $\pi/3$. The rhombus with sides $1,e^{i\phi}$ has orthogonal diagonals, making this a path of rectangular centers of aspect ratio $\tan(\phi/2)$. Between the two triangles the only stationary value along it is the square. Indeed at a rectangular center both horizontal derivatives vanish and the two gap derivatives agree. A stationary value would be a full stationary point, so Theorem 2 applies.
+
+\conttopic{Marked paths}{The staggered transition}
+Suppose a path stayed below $\Ez$. The first period would remain the unique shortest direction up to sign, by the last paragraph of Section 9. Moreover $0<v<1$ throughout. At the start $(x,z)=(1/2,1/2)$ and at the end $(3/2,-1/2)$. One cannot connect them without passing through an integer phase. This contradicts Proposition 4.
+
+For the converse, use the square grid whose vertices have $x,z\in\Z+1/2$ and gaps $d=e=\sqrt3/2$. In this strip the inverse transformation is
+\[
+ \tau=x-z,\quad H=d+e,\quad v=d/H,\quad u=x-\tau v .
+\]
+On a side of constant $x$, adjust the gaps at the vertex linearly to $d_z,e_z$, move $z$ by one, and restore the gaps. On a side of constant $z$, exchange the gaps. Traverse the sides via $(1/2,-1/2)$. Only the side midpoints reach $\Ez$, as checked below. This proves Theorem 5. The same construction joins arbitrary adjacent grid vertices.
+
+The vertical segments in Figure 3 keep both phases fixed while the gaps change. To obtain the second side from the first, use the symmetry of energy under exchange of the two gap-phase pairs, simultaneous phase reflection and integer phase translations.
+
+\subsection{A disk and two exact minimax identities}
+Put $D_0=919855\cdot2^{-20}+[-2^{-15},2^{-15}]$, $D_1=1040988\cdot2^{-20}+[-2^{-15},2^{-15}]$. They enclose $d_z,e_z$. The following bounds are verified by \file{cycles.cpp}, with independent integer phase shifts, simultaneous reflection and exchange of the two rows understood.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Phases & Gaps & Certified bound\\ \midrule
+$x=1/2,\ 0\le z\le1/32$ & $D_0\times D_1$ & $\partial^2_{zz} E<0$\\
+$x=1/2,\ 1/32\le z\le1/2$ & $D_0\times D_1$ & $E<-3.0165$\\
+$x=z=1/2$ & $[55/64,1]^2$ & $E<-773/256$\\
+$x=1/2,\ 0\le z\le1/2$ & $[7/8,1]\times[63/64,1]$ & $E<-43/16$\\
+$\max(|x|,|z|)\le1/32$ & $(1,1)$ & $\nabla^2_{x,z}E\prec0$\\
+$1/32\le\max(|x|,|z|)\le1/2$ & $(1,1)$ & $E<-2.6705$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the sides use the first three rows and zero horizontal gradient at the midpoint. To fill the four-sided cycle, first deform both gaps linearly to 1. At the corners the third row applies, elsewhere use the fourth. Then fill the square at $d=e=1$. The last two rows show strict inequality below $\Sq$ except at its center V. The horizontal disk there is negative definite.
+
+In particular for $y=(x,d,e)$, $d,e>0$, the side estimate and Proposition 4 give
+\[
+ \sup_z\inf_y E=\inf_y\sup_z E=\Ez,\qquad
+ \sup_{x,z}\inf_{d,e} E=\inf_{d,e}\sup_{x,z} E=\Sq .
+\]
+Indeed $z=0$ and $y=(1/2,d_z,e_z)$ are saddle choices for the first equality, while $x=z=0$ and $d=e=1$ work for the second.
+
+\topic{Marked paths}{A classification of path and disk levels}
+Write $\mathcal M_L=\{E\le L\}$ in marked space. A direction is a primitive integer pair $r=(d_0,c_0)$ up to sign, fixed by making its first nonzero entry positive. Write
+\[
+ \ell_r=|d_0+c_0\zeta|,\qquad b_r=d_0v-c_0u,\qquad Y_r=H/\ell_r^2 .
+\]
+If $Y_r>1$, then $r$ is uniquely shortest. If also $k<b_r<k+1$, assign the label $A=(r,k)$. For this $r$ fix integers $a_0,b_0$ with $a_0d_0-b_0c_0=1$. In that basis set
+\[
+ \zeta'=\frac{a_0\zeta+b_0}{c_0\zeta+d_0},\quad
+ u'=a_0u-b_0v,\quad v'=b_r-k,\quad
+ x=u'+v'\Re\zeta',\quad z=x-\Re\zeta' .
+\]
+When both phases are nonintegral, refine to $B=(A,\lfloor x\rfloor,\lfloor z\rfloor)$. A different fixed completion shifts the phase coordinates by integers common to a given $A$. Missing labels do not match.
+
+\theo{Theorem 6 (paths)}The least peak connecting any $p,q\in\mathcal M$ is
+\[
+ \max\{E(p),E(q),c(p,q)\},\qquad
+ c(p,q)=\begin{cases}
+ \Tr&\text{same }B,\\
+ \Ez&\text{same }A\text{ but no common }B,\\
+ \Sq&\text{otherwise}.
+ \end{cases}
+\]
+
+For disks let $\mathcal G$ have vertices $(r,k)$ and one edge between each pair whose directions have determinant of absolute value one, independently of both integers. A continuous map into this graph is given below $\Eh$ in Section~\ref{sec:read}. A graph loop is null if its edge word reduces to the empty word by cancelling consecutive reversals.
+
+\theo{Theorem 7 (disks)}Given a marked loop with peak $L$, if its $w$ projection is noncontractible in $\R^2\setminus\Z^2$ no disk exists. Otherwise the least possible disk peak is the following.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Boundary level & Test & Least peak\\\midrule
+$L<\Sq$ & Phase loop null in $\R^2\setminus\Z^2$ & $L$\\
+$L<\Sq$ & Phase loop non-null & $\Sq$\\
+$\Sq\le L<\Eh$ & Direction graph loop null & $L$\\
+$\Sq\le L<\Eh$ & Direction graph loop non-null & $\Eh$\\
+$L\ge\Eh$ & No further test & $L$\\
+\bottomrule
+\end{tabular}
+\end{center}
+All finite peaks are attained. Below $\Sq$ the phases are read in the common $A$ strip. A punctured plane retracts onto the grid with half-integer vertices by projecting each punctured unit square radially from its integer center. Vanishing winding numbers separately need not imply a trivial word.
+
+\lead{Example}Use the four sides of the grid face centered at zero as in Section 10.2. Its boundary peak is $\Ez$. The loop has $0<v<1$ so its $w$ projection contracts. The phase projection winds once around zero. Theorem 7 gives the exact filling peak $\Sq$.
+
+
+\conttopic{Marked paths}{Using Morse theory on a noncompact space}
+We give the proofs of Theorems 6 and 7 together. We use the regular-level deformation and the handle attachment theorem in finite-dimensional Morse theory \cite{morse}. Several critical points at the same value have disjoint local charts. Each of their attaching spheres lies in the lower sublevel.
+
+\lead{Compress the cusp}Let $Y=\max_r Y_r$ be the reduced height. When $Y>3$ use the unique shortest direction as horizontal and decrease the height continuously to 3. Keep shear and Cartesian phase fixed while keeping the nearer gap fixed until both gaps are equal. In these coordinates, if $v=k+\eta$ with $0\le\eta<1$, the change to height $y$ is
+\[
+ \eta_y=
+ \begin{cases}
+ \min(Y\eta/y,1/2)&\eta\le1/2,\\
+ 1-\min(Y(1-\eta)/y,1/2)&\eta>1/2,
+ \end{cases}
+ \quad v_y=k+\eta_y,\qquad u_y=u+\tau(v-v_y).
+\]
+This formula agrees across the integer lines and midlines. It commutes with integer translations of $w$, changes of completion and simultaneous reversal of both basis vectors. It strictly decreases energy by Section 7.2. Retain every point with $Y\le3$.
+
+\lead{Pass to a finite-index quotient}Temporarily divide by integer translations of $w$ and by $\Gamma(3)$, the determinant-one integer basis changes congruent to the identity modulo three. If $A=I+3B$ has determinant one, then $\mathrm{tr}\,A=2-9\det B$. Thus the group contains no nonidentity elliptic element and excludes $-I$. The action is properly discontinuous, since on compact sets the imaginary part transformation first bounds the bottom row of a basis change, and the real part bounds the residual shear. The original marked space covers this smooth quotient.
+
+On the quotient use $\widetilde E=E+\psi(Y)$ where $\psi$ vanishes up to 3 and equals $(Y-3)^2\exp[-1/(Y-3)^2]$ above 3. This is smooth and introduces no stationary points. Cusp compression retracts both sublevels to the same part $Y\le3$. For any $L<-1/2$ the modified sublevel is compact. The global lower bound controls $Y$, the reduced domain has only finitely many copies, shifts are periodic, and collision neighborhoods are uniformly excluded. We can therefore use Morse theory and lift the deformations and handles to the marked cover. The lifted charts are locally finite.
+
+For clarity, the sublevel identifications commute with inclusion as the level varies. Compression fixes the common part and decreases both functions. The same formulas work in the marked space, so the homotopy types and inclusion maps for the modified function give those for $E$ upstairs. No identification between two distinct marks is used in the resulting tests.
+
+\lead{Critical levels included}Above a critical value $b$ and sufficiently close to it, nondegeneracy and compactness give $|\nabla\widetilde E|\ge c\sqrt{\widetilde E-b}$ in a smooth metric. The negative gradient flow at unit energy decrease has remaining length bounded by $2\sqrt{\widetilde E-b}/c$. It continuously retracts the slightly higher level onto the closed sublevel at $b$, fixing the lower part. This explains the closed thresholds in both theorems.
+
+\conttopic{Marked paths}{The attaching maps}
+\pict{attachments}{4}{Below the square level, each marked strip acquires a square grid. At the square level the vertical-period representation V fills its faces and the diagonal representation C joins different strips. Panel D shows a portion of the direction graph.}
+
+\lead{Before the square level}Each triangular minimum gives a contractible component until $\Ez$. Throughout $E<\Sq$ a single $A$ is fixed on each component by Theorem 3. In that strip triangles are precisely the vertices $(x,z)\in(\Z+1/2)^2$ at equal gaps $\sqrt3/2$. By Theorem 2 the index-one points at $\Ez$ are exactly the side midpoints of Section 10.1, with the stated gaps, once each. Every displayed side is strictly below the saddle level except at that midpoint, where its tangent is a negative direction. It therefore joins the two local descending cones and represents the one-cell attachment. This produces the full square grid for each $A$. The projection to $(x,z)$ sends the sides to grid sides and the gap adjustments to constants. It avoids integer pairs by \eqref{eq:corner}. It induces the fundamental group isomorphism with the punctured plane. Below $\Ez$, a label $B$ picks exactly one triangle, and Proposition 4 prevents a change of label.
+
+\lead{At $\Sq$}For each $A$ and integer phase pair there is one index-two V point. Its attaching circle is exactly a grid face boundary up to homotopy and orientation. Indeed the disk of Section 10.2 stays strictly below $\Sq$ off its center. There its tangent plane is negative definite. In Morse coordinates projection to the two negative axes has invertible differential on that plane. Thus a small circle projects with degree $\pm1$. Shrinking the positive coordinates preserves strict descent. The rest of the disk joins this circle to the grid boundary below the critical value. Every grid is now filled into a contractible plane.
+
+Each C point has two tied shortest directions $r,s$ forming an integer basis. For each pair of labels $(r,k),(s,l)$ with $|\det(r,s)|=1$ there is exactly one such point. Equal length and orthogonality determine the oriented shape, and $b_r=k+1/2,\ b_s=l+1/2$ determine $w$. The two descending paths of rectangular centers in Section 10 reach the respective shortest-direction components. Thus C adds one edge between the two corresponding planes. V attaches below the common level independently of those edges. Collapsing the planes gives $\mathcal G$, which is connected by elementary integer basis operations. This proves Theorem 6. In particular each connected component described by the attachments is path connected, including at the exact critical value. The lower bounds from the labels are therefore attained.
+
+\conttopic{Marked paths}{Reading the graph from a loop}\label{sec:read}
+Below $\Eh$ three different shortest directions cannot tie. Indeed triple equality requires $t=1/2,\ H=\sqrt3/2$, where the honeycomb shift has positive definite Hessian and is globally optimal by Theorem 1. Also $b_r$ cannot be integral for a shortest direction $r$. In its basis the sites would be in the same row. The nearer of the first two shifted terms in $T$ would be at least 64. With $h=55/64$ the rest, after removing these two terms, is at most
+\[
+ 3\zeta_{\rm R}(6)+(2/3)^6+(2/3)^5/5+
+ 4\left[h^{-6}\zeta_{\rm R}(6)+(3\pi/8)h^{-5}\zeta_{\rm R}(5)\right]<26 .
+\]
+Here $R_3(x,y)\le y^{-6}+(3\pi/8)y^{-5}$ follows by counting integers in intervals by length plus one and integrating over the horizontal superlevel sets. Thus $T/\sqrt U\le\sqrt2+26/64$ and $E>-1.7>\Eh$.
+
+List the three shortest unoriented primitive lengths with multiplicity as $\ell_1\le\ell_2\le\ell_3$. To $(r,\lfloor b_r\rfloor)$ assign the weight
+\[
+ \omega_r=\max(0,\ell_3-\ell_r)\dist(b_r,\Z).
+\]
+Divide by their sum. At least one and at most two weights are positive. In a reduced basis, any second shortest vector has vertical index of magnitude one since $\sqrt{H^2+1/4}<2H$. The two directions therefore form a basis whenever both weights are positive.
+
+These barycentric coordinates define a continuous map $\Phi$ into $\mathcal G$. Locally there are only finitely many possible directions. A label change at an integer has zero weight. With a unique shortest direction the image lies in the star of the corresponding vertex. In particular each filled plane maps into that star. Each C edge travels through the interior of the indicated edge at its tie, its two halves lying in the corresponding stars. Consequently the induced graph map after the collapses is homotopic to the identity. This proves the graph test from $\Sq$ up to $\Eh$.
+
+\lead{At and above $\Eh$}There are no higher critical points. Every compact disk or loop in the full space lies in a sublevel strictly below $-1/2$, since $T^2>U$ away from collision. If a loop contracts in $\mathcal M$, take such a sublevel containing a filling and apply the inclusion isomorphism on fundamental groups down to the requested level at or above $\Eh$. Since $\HH$ is contractible, the only remaining obstruction is the $w$ loop. Together with the two earlier levels this proves Theorem 7.
+
+\lead{A higher obstruction}A small loop around a honeycomb in its two negative eigendirections stays strictly below $\Eh$ and contracts in $\mathcal M$. Both shift directions are positive there, so projection of the negative plane onto shape space is invertible. Its shape loop winds once around the triangular period shape. Any disk hits that shape, where the energy is at least $\Eh$ by Theorem 1. The linear disk realizes this threshold. Thus the second obstruction actually occurs.
+
+\lead{Application}For two paths with the same marked endpoints, concatenate the first with the reverse of the second. Its least disk peak is also the least peak of a homotopy fixing both endpoints. The scripts \file{levels.py} and \file{loop_words.py} implement the endpoint tests and the graph tests for rational polygons.
+
+\appendix
+\topic{Interval estimates}{Enclosing the lattice sums}\label{sec:bounds}
+Here we give the estimates used to turn tests on boxes into tests of the infinite sums. An input box passes only when a sufficient inequality is certified throughout the box, or when its whole relevant part is assigned to another cover. More implementation detail is linked in Appendix~\ref{sec:rep}.
+
+\subsection{Real-space estimates}
+For unit directions $v_i$,
+\[
+ \left|D_{v_1}\cdots D_{v_j}\left(|z|^{-2p}\right)\right|\le(2p)_j |z|^{-2p-j},
+\]
+where the subscript denotes a rising factorial. This follows by applying the product rule to $z^{-p}\bar z^{-p}$. Monotone integration on the two horizontal tails bounds the sum of distance powers $-\ell$ in a row of height $y>0$ by
+\[
+  2y^{-\ell}+\frac{2\ell}{\ell-1}y^{1-\ell}.
+\]
+Use the near-row expansion for small $y$, shifting the phase into $[0,1]$ and changing signs of odd horizontal derivatives on reflection. Direct sums keep $-16\le m<16$. With $\ell=2p+j$ the horizontal tail for derivative order $j$ is bounded by $2(2p)_j15^{1-\ell}/(\ell-1)$. Taylor expansion to degree three at the box center has remainder for $j=0,1,2$ at most $M_4\rho^{4-j}/(4-j)!$, with $M_4$ a box bound for fourth derivatives and $\rho$ the sum of the two coordinate radii. The background reference row uses $|m|\le32$ plus an integral tail. For tighter intervals one can first sum $U-2\alpha T$ and $U-\alpha T$ with a constant $\alpha$ on a box and restore $\beta-\alpha=(U-\alpha T)/T$ exactly.
+
+\subsection{Fourier bound independent of phase}
+For $l=2p-1,\ z_k=2\pi k y,\ c_p=\pi\binom{2p-2}{p-1}/4^{p-1}$, Poisson summation gives
+\begin{align*}
+ R_p(x,y)&=c_p y^{-l}
+ \left(1+2\sum_{k\ge1}P_{p-1}(z_k)e^{-z_k}\cos(2\pi kx)\right),\\
+ P_0&=1,\qquad P_p=P_{p-1}+\frac{z(P_{p-1}-P_{p-1}')}{2p-1}.
+\end{align*}
+The recurrence follows from the transform at $p=1$ by applying $-(2py)^{-1}\partial_y$. If $y\ge D_0\ge1$, put $R=2\pi+l/D_0$. The nonzero modes of derivative orders zero, one and two have bounds $M_0,\,M_0 R,\,M_0(R^2+l/D_0^2)$, where
+\[
+ M_0=\frac{2c_p D_0^{-l}P_{p-1}(2\pi D_0)e^{-2\pi D_0}}
+               {1-2^{p+1}e^{-2\pi D_0}} .
+\]
+Indeed the terms are positive multiples of $k^i y^{i-l}e^{-2\pi k y}$ before the trigonometric factor, $i\le p-1$. Up to two derivatives add at most two powers of $k$. Geometric comparison and a positive partial sum for the reciprocal exponential give the bounds.
+
+\conttopic{Interval estimates}{The four-variable sums}
+For $\tau=x-z,\ H=d+e$ the exact sum is
+\begin{align*}
+ S_p={}&2\zeta_{\rm R}(2p)+R_p(x,d)+R_p(z,e)\\
+ &+\sum_{n\ge1}\left[2 R_p(n\tau,nH)+R_p(x+n\tau,nH+d)
+                             +R_p(z-n\tau,nH+e)\right].
+\end{align*}
+A row with phase $ix+jz$ has gap $|i|d+|j|e$. Horizontal derivative weights use $(i,j)$ and vertical weights their absolute values. The full stationary test keeps $n\le24$, using the near-row expansion below $5/2$ and otherwise the Fourier bound. With cutoff $N$, height lower bound $h$ and $l=2p$, integration of the row estimate bounds the omitted mass by
+\[
+ B=4\left(\frac{2h^{-l}N^{1-l}}{l-1}
+ +\frac{2l h^{1-l}N^{2-l}}{(l-1)(l-2)}\right).
+\]
+The ratio of either differentiation weight to point distance in the tail is at most $K=(N+1)/(Nh)$. Thus derivative order $j$ costs at most $(l)_j K^j B$.
+
+For fixed-shape shift derivatives the background rows need no derivatives. The finite cover keeps $n\le9$, using near-row sums also for the first additional rows below $3/2$. The tall cover keeps $n\le4$ and uses $h=2$ in the tail. For derivatives, sum the row bound with exponent $2p+j$ for the two shifted rows, multiplied by $(2p)_j$. For the unbounded $e$ range the same Fourier estimates start at the given lower distance. No extrapolation in height is needed.
+
+\subsection{Expansion about a moving center}
+At the parameter-box center $(t_c,H_c)$ write
+\[
+ z=(m+\eta+t_c b,H_c b),\quad b=n+\eta,\qquad \eta=0,\tfrac12 .
+\]
+Only the shifted sublattice ($\eta=1/2$) depends on the spatial perturbation. For increments $(u,v)$ of shape and $(X,Y)$ of shift, its argument changes by $(X+bu,Y+bv)$. If $L_j$ is the homogeneous term of degree $j$ in $|z+\xi|^{-2p}$, comparison after differentiating with respect to a scalar multiplying $\xi$ gives
+\[
+ j|z|^2 L_j=-2(p+j-1)(z\cdot\xi)L_{j-1}-(j+2p-2)|\xi|^2 L_{j-2}.
+\]
+Here $L_0=|z|^{-2p},\ L_{-1}=0$. For the coefficient of $X^iY^{d-i}u^a v^{k-a}$, take the term in $L_{d+k}$ with horizontal degree $i+a$, and multiply by $b^k\binom{i+a}a\binom{d-i+k-a}{k-a}$. Odd total spatial degrees vanish by inversion.
+
+For example, before taking products that define $D$, the mixed Hessian entry follows from $(i,d)=(1,2)$, and a pure second derivative uses $i=0$ or $2$ and a factor of two. Shape derivatives then differentiate the corresponding polynomial in $u,v$. The background uses only $d=0$, with the origin omitted.
+
+\conttopic{Interval estimates}{Tail of the two expansions}
+On the finite rectangle $|z|\ge(6/7)\max(|m+\eta|,|b|)$ and $|b|\le |z|/H_c$. For indices outside $[-N,N)^2$, count the $8j+4$ indices in the $j$th shell and integrate. With $l=2p+d$ an upper bound per sublattice for the omitted mass of order $l$ is
+\[
+ R_l=(7/6)^l(8+4/N)(N-1)^{2-l}/(l-2).
+\]
+The coefficient just described has tail at most
+\[
+ R_l H_c^{-k}
+ \binom{2p+d+k-1}{d+k}\binom{d+k}k\binom di\binom ka .
+\]
+Use $N=16,10,7$ for $d=0,2,4$ and $N=5$ for higher degrees. Let $M_d$ bound the full mass of order $l$ and take $r=(23/16)\max(|u|,|v|)/H_c$. Keep total parameter degree eight. For $j$ shape derivatives the first missing order is $m=9-j$. By the directional derivative bound, its majorant is
+\[
+ M_d\binom{2p+d-1}d\binom di(l)_j H_c^{-j}
+                 \binom{l+j+m-1}m r^m .
+\]
+Sum geometrically using the ratio $(l+j+m)r/(m+1)<1$. This also bounds the shape derivatives of the Hessian entries used for $D_t,D_H,D_{HH}$.
+
+\lead{Spatial expansion}The lower cover keeps degree 14 in the spatial variables. For a shape box with height endpoints $H_-,H_+$ use $R=2/H_-$, $L=23/16$ and $s_+=\min(1/16,H_+/24)$. The shifted distances at the center are at least $1/R$. For spatial derivative order $j=0,1,2$, put $m=16-j,\ k=\lfloor m/2\rfloor$. The first omitted term in the radial calculation has majorant
+\[
+ S_p(c)(2p)_j R^j\binom{2p+j+m-1}m (LR)^m s_+^{2k}.
+\]
+For $j=1$ the division by $s$ has already been made. Multiply by $1/(1-\rho)$, $\rho=(2p+j+m)LRs_+/(m+1)<1$. For a derivative in $w=s^2$ use instead
+\[
+ s_+^{-2}\left(\frac{k}{1-\rho}+\frac{\rho}{(1-\rho)^2}\right).
+\]
+The ordinary-degree increment bounds the increment of the power of $w$, including at $w=0$.
+
+\lead{Upper cap}Here use degree 12, $m=14-j$, $R=1$, $s_+=1/16$ and direct center sums with $N=8$. The shell bound uses $32/31$ in place of $7/6$, since $|z|\ge(31/32)|m+\eta|$ and $|z|\ge2|b|$. Each shape derivative adds a weight $|b|$ absorbed by the derivative decay. These estimates cover both normalized direction charts.
+
+\lead{Boundary checks}A square shell for the background includes indices of magnitude at least $j$, and the shifted shell includes half-integers of magnitude at least $j+1/2$. The factor $6/7$ follows from $H_c\ge55/64$, $|t_c|\le1/2$ and $H_c/\sqrt{t_c^2+H_c^2}\ge6/7$. In the cap the last ratio is at least $31/32$.
+
+\topic{Reproducibility}{A map of the certificates}\label{sec:rep}
+The proof snapshot is \href{\webroot}{\texttt{SHIN09-git/lj-two-site-phase-diagram}}, revision \snap. Source links refer to that revision unless stated otherwise. The following programs suffice for the interval covers used in this article.
+
+\begin{center}\small
+\begin{tabular}{@{}llr@{}}
+\toprule
+Source file & Part of proof & Calls\\\midrule
+\file{phase_curve.cpp} & Center determinant and turn & 1\\
+\file{phase_exterior.cpp} & Finite-height exterior & 144\\
+\file{phase_radial.cpp} & Finite-height radial test & 105\\
+\file{height_global.cpp} & Tall exterior and convex rectangle & 1\\
+\file{height_center.cpp} & Upper cap and rectangular root & 1\\
+\file{wells.cpp} & Higher stationary shifts & 400\\
+\file{critical.cpp} & All four-variable critical points & 144\\
+\file{distance.cpp} & Sharp separation threshold & 8\\
+\file{sections.cpp} & Integer phase and unit height & 22\\
+\file{cycles.cpp} & Sides and disk inequalities & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Reproduction}Use a C++17 compiler and Python 3 at the repository root. The full commands, including the companion results, are
+\begin{quote}\small\ttfamily
+python -B verify\_phase.py --jobs 6\\
+uv run --no-project --with python-flint python -B verify\_points.py
+\end{quote}
+The first script compiles each program and verifies the partition identifiers. Use the Visual Studio x64 developer prompt on Windows. On Linux use a compiler supporting the indicated IEEE options. The second command uses Arb balls through python-flint. The optional polygon tests need SymPy. See \file{REPRODUCE.md} and \file{LOOP-CALCULATOR.md}.
+
+\lead{Arithmetic assumptions}The binary64 checks require round-to-nearest, gradual underflow, no fast-math and no contraction into fused multiply-add. The elementary interval operations extend endpoints outwards. Heuristic split choices do not determine the sign of a certificate. A depth limit raises an error. A typical run uses 292,236 terminal parameter boxes for the turn, 2,356,377 outer boxes in the finite range and 9,389,531 radial boxes within 20,602 shape boxes. The full stationary test uses 1,326,061 terminal boxes. The proof is the coverage with signed inequalities, not the counts.
+
+\lead{Cross-check}For snapshot \snap, separate runs with MSVC and GCC gave byte-identical outputs for 17 programs and 1,067 calls per run, including the companion computations. The \href{\webroot/blob/7e102139642565bf94d6f9e69f1e3dc5075bc423/verification-a8167f6.csv}{comparison table} records the file hashes.
+
+\lead{Audit trail}The central tests and remainder derivations are recorded in \file{CENTER-CURVE.md}, \file{UNIFORM-HEIGHT.md} and \file{PHASE-DIAGRAM.md}. The unrestricted critical test and disk attachments are in \file{CRITICAL.md} and \file{FILLINGS.md}. All these notes are in Chinese. The formulas and interval reductions in this article give an English route through the same source files.
+
+\topic{Discussion}{Implications and limitations}
+Three choices matter when applying the results. First, the scale is relaxed point by point. Holding the area fixed as the shift moves would change both \eqref{eq:hess} and the global comparisons. Second, a choice of period sublattice constrains the admissible displacements. The two square representatives have different indices even though the sets of physical positions coincide. Third, endpoints are marked for path questions. Identifying the endpoints of the shear in Theorem 5 before minimizing would allow a constant path.
+
+The result on the absence of additional shift minima is a statement about static energy. When shape also moves, the staggered state supplies a transition that cannot be represented by a one-point basis. The use of basis symmetry to organize many energy wells also appears in continuum models of crystal plasticity \cite{plasticity}. Our barriers concern a specific pair potential and a prescribed two-site periodicity.
+
+If $H$ alone is prescribed in the reduced domain, one can also optimize the shear $t$. The supplementary calculation in \file{STACKING.md} and \file{STACKING-LOW.md} finds coexistence at $H\simeq2.15486116$, where the optimum switches from $t=0$ to $1/2$. The competing cells both lie in the split region. This jump is compatible with the continuous splitting at prescribed shape in Theorem 1.
+
+The shape diagram also determines the behavior of a fixed length ratio as the angle tends to zero. A companion analysis in \file{PHASE-MEASURE.md}, \file{ANGLE-RULES.md} and \file{ANGLE-DIMENSION.md} derives a typical crossing rate and classifies the exceptional ratios. That analysis depends on Theorem 1 and does not enter its proof.
+
+\subsection*{Research disclosure}
+\authorship
+
+\begin{thebibliography}{9}\small
+\setlength{\itemsep}{5pt}
+\bibitem{betermin} L. B\'etermin.
+\href{https://arxiv.org/abs/2104.09795}{Optimality of the triangular lattice for Lennard-Jones type lattice energies: a computer-assisted method}.
+arXiv:2104.09795, version 3, 2023.
+
+\bibitem{zigzag} I. Trav\v enec and L. \v Samaj.
+\href{https://doi.org/10.1088/1751-8121/ab085a}{Two-dimensional Wigner crystals of classical Lennard-Jones particles}.
+Journal of Physics A: Mathematical and Theoretical, 2019.
+
+\bibitem{bulk} M. Colbrook.
+\href{https://doi.org/10.5281/zenodo.23835694}{The bulk energy of the planar Lennard-Jones potential}.
+Preprint, 2026. The \href{https://clopen.solutions/submissions/zenodo-23835694/v1/}{recorded claim} concerns finite configurations and the bulk limit.
+
+\bibitem{morse} L. I. Nicolaescu.
+\href{https://jasoncantarella.com/downloads/nic_morse_theory.pdf}{An Invitation to Morse Theory}.
+Springer, 2007. Section 2.2, Theorems 2.6 and 2.7.
+
+\bibitem{plasticity} R. Baggio, E. Arbib, P. Biscari, S. Conti, L. Truskinovsky, G. Zanzotto and O. U. Salman.
+\href{https://doi.org/10.1103/PhysRevLett.123.205501}{Landau theory of crystal plasticity}.
+Physical Review Letters \textbf{123} (2019), 205501.
+\end{thebibliography}
+\end{document}

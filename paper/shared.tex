@@ -1,0 +1,76 @@
+% Shared typography and reproducibility links. Compiled from the repository root.
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,left=26mm,right=26mm,top=27mm,bottom=25mm,
+            headheight=15pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,xcolor}
+\definecolor{ink}{HTML}{193745}
+\definecolor{sea}{HTML}{006B63}
+\definecolor{umber}{HTML}{963F20}
+\definecolor{muted}{HTML}{405D67}
+\definecolor{linecol}{HTML}{A4C2C3}
+\definecolor{wash}{HTML}{EFF7F6}
+\usepackage[colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,
+            pdfauthor={SHIN09-git},bookmarksopen=true,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={\papertitle}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{16pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\jot}{3pt}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.16}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\makeatletter
+\def\ps@research{\def\@oddhead{\vbox{\hbox to\textwidth{%
+{\sffamily\bfseries\footnotesize\color{sea}\seriesname}\hfil
+{\small\sffamily\color{muted}\rightmark}}%
+\vskip4pt\hrule height .45pt}}%
+\def\@oddfoot{\sffamily\footnotesize\color{muted}SHIN09-git\hskip1em
+\textcolor{linecol}{\textbar}\hskip1em Research preprint\hfil
+12 December 2026\hskip1.5em\textcolor{ink}{\bfseries\thepage}}%
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\renewcommand\section{\@startsection{section}{1}{\z@}
+{-12pt plus -3pt minus -2pt}{6pt}{\normalfont\sffamily\Large\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}
+{-8pt plus -2pt minus -1pt}{2pt}{\normalfont\sffamily\large\bfseries\color{sea}}}
+\makeatother
+\pagestyle{research}
+\newcommand{\topic}[2]{\newpage\markright{#1}\section{#2}}
+\newcommand{\conttopic}[2]{\newpage\markright{#1}\subsection{#2}}
+\newcommand{\lead}[1]{\textcolor{ink}{\textbf{#1.}}\enspace}
+\newcommand{\theo}[1]{\textcolor{sea}{\sffamily\bfseries #1.}\enspace}
+\newcommand{\pretitle}[1]{\markright{Planar Lennard-Jones configurations}%
+{\fontsize{22}{25.5}\selectfont\sffamily\bfseries\color{ink}#1\par}
+\vspace{2pt}{\sffamily\bfseries SHIN09-git}\hfill{\sffamily\small\color{muted}Computer-assisted proof\quad$\cdot$\quad Unrefereed}\par
+\vspace{4pt}{\color{sea}\hrule height 1.4pt}\vspace{6pt}}
+\newcommand{\pict}[3]{\par\smallskip\noindent\includegraphics[width=\linewidth]{tmp/pdfs/fig-#1.pdf}\par
+{\footnotesize\sffamily\textcolor{sea}{\bfseries Figure #2.}\enspace #3\par}\smallskip}
+\newcommand{\webroot}{https://github.com/SHIN09-git/lj-two-site-phase-diagram}
+\newcommand{\commitid}{a8167f6a1305a0e8e6ab2cf7ad488482929d5df8}
+\newcommand{\file}[1]{\href{\webroot/blob/\commitid/#1}{\texttt{\detokenize{#1}}}}
+\newcommand{\snap}{\href{\webroot/tree/\commitid}{\texttt{a8167f6}}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\Tr}{E_{\triangle}}
+\newcommand{\Sq}{E_{\square}}
+\newcommand{\Ez}{E_{\mathrm{z}}}
+\newcommand{\Eh}{E_{\mathrm{h}}}
+\newcommand{\tst}{H_*}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\manual}[1]{\textcolor{sea}{\textsf{#1}}}
+\newcommand{\authorship}{The author label is the repository account. OpenAI Codex assisted with mathematical arguments, implementation, numerical checks and writing. The results have not undergone peer review. Compiler agreement checks reproducibility of the same algorithms. Independent review of the enclosures and arguments is welcome.}
