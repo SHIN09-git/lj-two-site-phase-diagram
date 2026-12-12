@@ -10,6 +10,8 @@ SCRIPTS = (
     "height_points",
     "phase_points",
     "phase_boundary",
+    "phase_model",
+    "phase_measure",
     "gap_points",
     "shape_limits",
     "stacking_limits",
