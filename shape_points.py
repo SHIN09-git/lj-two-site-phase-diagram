@@ -18,13 +18,15 @@ def run():
     h = interval(bounds, digits)
     v = middle(h)
     tri = energy(arb(3).sqrt(), arb(0))
+    high = energy(arb(547) / 256, arb(0))
     square = energy(arb(1), arb(0))
     honey = 196 * tri / 365
-    if not (tri < v[0] < square < honey and v[4] < 0):
+    if not (tri < v[0] < -3 < square < -2 < honey and high > -3 and v[4] < 0):
         raise ArithmeticError("ordering or transverse derivative")
     print("saddle H", show(bounds, digits))
     for label, x in (
         ("triangle", tri),
+        ("f(0,547/256)", high),
         ("square", square),
         ("honeycomb", honey),
         ("saddle energy", v[0]),
@@ -36,6 +38,8 @@ def run():
         ("saddle scale", v[6]),
         ("saddle f_tt", v[4]),
         ("square minus triangle", square - tri),
+        ("barrier saving", square - v[0]),
+        ("percent", 100 * (square - v[0]) / (square - tri)),
     ):
         print(label, x.str(17))
 

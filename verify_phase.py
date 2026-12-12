@@ -23,6 +23,7 @@ SOURCES = (
     "stacking_low",
     "wells",
     "shape_axes",
+    "barrier",
 )
 
 
@@ -142,6 +143,7 @@ def main():
             "stacking_low",
             "wells",
             "shape_axes",
+            "barrier",
         ):
             saved = (ROOT / (name + ".csv")).read_text(encoding="ascii").splitlines()
             records = list(csv.reader(all_lines))
