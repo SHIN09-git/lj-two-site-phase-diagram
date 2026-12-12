@@ -10,11 +10,15 @@ import re
 import shutil
 import subprocess
 
+import angles
 import figures
 from figures import BASE, TMP
 from pypdf import PdfReader
 
-PAPERS = {"two-site-landscape": (figures.primary, 23, "TWO-SITE LANDSCAPE")}
+PAPERS = {
+    "two-site-landscape": (figures.primary, 23, "TWO-SITE LANDSCAPE"),
+    "angular-switching": (angles.angular, 26, "ANGULAR SWITCHING"),
+}
 OUTPUT = BASE / "output" / "pdf"
 REPO = "https://github.com/SHIN09-git/lj-two-site-phase-diagram"
 

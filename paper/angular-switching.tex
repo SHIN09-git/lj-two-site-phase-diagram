@@ -1,0 +1,680 @@
+\documentclass[11pt]{article}
+\def\papertitle{Angular switching in planar two-site Lennard-Jones cells}
+\def\seriesname{ANGULAR SWITCHING}
+\input{paper/shared.tex}
+\renewcommand{\commitid}{2597cab9a42a81b3b3d13bca5bc589d63c6b83ef}
+\renewcommand{\snap}{\href{\webroot/tree/\commitid}{\texttt{2597cab}}}
+\newcommand{\firstpaper}{\href{\webroot/blob/\commitid/output/pdf/two-site-landscape.pdf}{companion paper}}
+\newcommand{\wi}{w_*}
+\newcommand{\Ti}{\mathcal T}
+\newcommand{\kl}{\mathcal K}
+\newcommand{\ex}{\mathcal E}
+\newcommand{\arcth}{\operatorname{atanh}}
+\newcommand{\arcsh}{\operatorname{asinh}}
+\newcommand{\arcch}{\operatorname{acosh}}
+\linespread{1.025}
+\begin{document}
+\pretitle{Angular switching in planar two-site\\Lennard-Jones cells}
+
+\theo{Abstract}We fix the length ratio of two planar periods and let their angle tend to zero. For two identical sites per period cell we minimize the full Lennard-Jones energy in the relative shift and optimize the scale separately at each shift. Using a companion theorem on the shape diagram, we study switches between a unique half-period and two inversion-related minima.
+
+For almost every length ratio the proportion of logarithmic time in the unique phase is $0.194004315$ to nine decimal places. The mean switching rate is about $2.37712$ per decade of angle. We characterize every exception to infinite switching by a finite list of forbidden continued-fraction blocks. The shortest possible maximum window has 87 digits. The exceptional set has Hausdorff dimension $0.48590434670101124\ldots$.
+
+For recurrent ratios the limsup of visit durations has a strictly positive minimum, about $1.835\times10^{-23}$ in logarithmic time. We characterize equality and exhibit nonperiodic ratios attaining it. The set of zero-rate ratios has dimension $1/2$, even among recurrent ratios. Our proofs combine hyperbolic geometry, interval bounds on a lattice-sum determinant, and integer inequalities for a finite transfer operator.
+
+\section{The fixed-shape input}
+Let $\zeta=X+iY$ be in the upper half-plane $\HH$, $\Lambda=\Z+\Z\zeta$ and $q\in\mathbb C\setminus\Lambda$. The atomic positions are $a(\Lambda\cup(\Lambda+q))$ with common scale $a>0$. For $p=3,6$ define
+\[
+ S_p=\sum_{\lambda\in\Lambda\setminus\{0\}}|\lambda|^{-2p}
+      +\sum_{\lambda\in\Lambda}|\lambda+q|^{-2p}.
+\]
+For the potential $r^{-12}-2r^{-6}$ the energy per atom is $\tfrac12a^{-12}S_6-a^{-6}S_3$. The optimal scale and relaxed energy for this shift are
+\[
+ a_*=(S_6/S_3)^{1/6},\qquad E=-S_3^2/(2S_6).
+\]
+We minimize $E$ on the full shift torus. A unique minimum will be called centered and an inversion pair split. The two shifts of a pair describe the same unlabelled configuration after exchanging the sites and translating.
+
+The input is Theorem 1 of the \firstpaper\ \cite{partner}. Make a shortest period horizontal and of unit length. Complete the basis, reduce the horizontal offset modulo one and reflect if necessary. Write the resulting shape as $t+iH$ with $0\le t\le1/2$ and $t^2+H^2\ge1$. The unique centered shift is $(1+t+iH)/2$, modulo periods. The centered shapes, including all boundary points, satisfy exactly
+\begin{equation}\label{e:phase}
+ H_s\le H\le H_*,\qquad 0\le t\le g(H).
+\end{equation}
+All other shapes are split. A transverse exit produces a continuous square-root splitting. No distinct well preempts this local transition.
+
+\topic{Statements}{Switches at small angles}
+Fix $R>0$ and write
+\begin{equation}\label{e:ray}
+ s=\log\cot(\theta/2),\qquad
+ \zeta(s)=R e^{i\theta}=R(\tanh s+i/\cosh s),\quad s\ge0 .
+\end{equation}
+This is a unit-speed geodesic for the metric $|\dd\zeta|/Y$. We use $s$ as an angular parameter. It does not represent physical relaxation time.
+
+Let $I(s)$ be one for a unique minimizing shift and zero for two. Count in $N(S)$ the genuine changes of phase during $0<s\le S$, excluding a contact followed by a return to the same phase. Visit durations $w_j$ are the lengths of successive connected components of $\{s:I(s)=1\}$. An isolated contact contributes zero.
+
+\theo{Theorem 1 (typical angles)}For Lebesgue almost every $R$,
+\begin{align}
+ \lim_{S\to\infty}S^{-1}\int_0^S I(s)\dd s&=6A/\pi=0.194004314577569\ldots,\\
+ \lim_{S\to\infty}N(S)/S&=12L/\pi^2=1.03237044252314\ldots .
+\end{align}
+Here $A,L$ are an area and a length given in Section~\ref{s:stat}. In the original basis each of the three nonzero half-periods occupies exactly a third of the centered time in the limit. The mean count per factor of ten in angle is $12L\log(10)/\pi^2$.
+
+\theo{Theorem 2 (all ratios)}Every $R$ either has both phases on arbitrarily late open intervals or is eventually split at every angle. The latter set $\ex$ contains all positive rationals. An irrational belongs to $\ex$ exactly when, after a finite prefix, its regular continued fraction has digits
+\[
+ a_1,1,a_2,1,\ldots,\qquad 5\le a_i\le27,
+\]
+and its sequence of large digits $a_i$ avoids all 7,732 blocks of \file{angle_rules.csv} and their reversals. Among eventual avoidance criteria using consecutive ordinary digits, 87 is the shortest possible maximum window. In every nonempty open interval $J\subset(0,\infty)$,
+\[
+ 0.48590434670101124361143460
+ <\dim_{\rm H}(\ex\cap J)<
+ 0.48590434670101124361143461 .
+\]
+
+\theo{Theorem 3 (short returns)}Among recurrent ratios $R\notin\ex$, the function $W(R)=\limsup_j w_j$ has a minimum $\wi$ with
+\[
+ 1.83496133046604495\times10^{-23}<\wi<1.83496133046604496\times10^{-23}.
+\]
+The infimum over eventually periodic recurrent fractions is the same and is not attained within that class. Section~\ref{s:equality} gives all equality cases in the full class. A single visit can be arbitrarily short.
+
+\theo{Theorem 4 (zero rate)}For any ratio, one time average in Theorem 1 tends to zero if and only if the other does. The set on which they vanish has dimension $1/2$, also after excluding $\ex$. With bounded digits its dimension drops to $\dim_{\rm H}\ex$. The equality cases of Theorem 3 alone have that same dimension.
+
+\lead{Strategy}We first describe each centered component in the marked plane, then derive the digit tests, the extremal duration and the dimension results. The appendices give the analytic and numerical certificates.
+\topic{Component geometry}{A component for each Farey edge}
+The constants from \eqref{e:phase} satisfy
+\[
+ H_s=\sqrt{1-t_s^2}\simeq0.99139908,\quad
+ t_s=g(H_s)\simeq0.13087348,\quad H_*\simeq2.13840521 .
+\]
+The function $g$ increases to a single maximum $t_m\simeq0.25649522$ at $H_m\simeq1.85234686$ and decreases to zero. Its graph is analytic also at the top when written as $H=h(t)$. It is the zero set of the center Hessian determinant specified in Appendix~\ref{s:cert}.
+
+In the marked upper half-plane let
+\[
+ K_+=\{X+iY: H_s\le Y\le H_*,\ |X|\le g(Y),\ X^2+Y^2\ge1\},\qquad
+ K=K_+\cup\{-1/z:z\in K_+\}.
+\]
+In particular $K$ is symmetric about the imaginary axis. It is compact and connected, with connected interior dense in $K$. Its two halves join along an arc of the unit circle.
+
+\pict{domains}{1}{Centered components in marked coordinates. The semicircle of radius $\sqrt5$ starts at the upper dot. The pale arcs are selected edges of the Farey tessellation. Omitted components continue down to the real axis.}
+
+The transforms of the ideal triangle $(0,1,\infty)$ by $\mathrm{PSL}_2(\Z)$ give the Farey tessellation \cite{series}. Attach $K$ to the imaginary axis, and transport the pair by the same group. The stabilizer of the unoriented edge consists of the identity and $z\mapsto-1/z$. The centered components are exactly these copies of $K$. Indeed the usual fundamental domain $|X|\le1/2,\ |z|\ge1$ contains $K_+$ away from its vertical sides. The only gluing along its circular side has already been included in $K$.
+
+The components for distinct edges are disjoint and locally finite. Each lies in its two adjacent open triangles and the intervening edge. For $K$ this follows from $|X|\le t_m$ and $|z|^2>|X|$, verified also after inversion. This permits a test of just three neighboring components in each triangle.
+
+\conttopic{Component geometry}{The boundary in straight-line coordinates}\label{s:klein}
+Use Klein disk coordinates
+\begin{equation}\label{e:klein}
+ U=\frac{2X}{1+X^2+Y^2},\qquad
+ V=\frac{X^2+Y^2-1}{1+X^2+Y^2}.
+\end{equation}
+Vertical lines and circles perpendicular to the real axis become straight lines. Reflection and inversion give both coordinate reflections. Set $V_*=(H_*^2-1)/(H_*^2+1)$.
+
+\theo{Lemma 5}In the disk $K$ has the form $|V|\le V_*$, $|U|\le k(V)$, where $k$ is continuous and even, positive and analytic on $(-V_*,V_*)$, with $k(\pm V_*)=0$. There are unique $0<V_i<V_w<V_*$ such that
+\[
+ k''>0\ \text{for } |V|<V_i,\quad
+ k''<0\ \text{for } V_i<|V|<V_*,\quad
+ k'(V_w)=0,\quad 0<\kappa=k'(V_i)<1/250 .
+\]
+The table gives approximations. The sign tests use intervals over the full arcs.
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Point & Height $H$ & $V$ & Half-width $k(V)$\\\midrule
+Unit-circle seam & 0.9913990784 & 0 & 0.130873478497\\
+Inflection & 1.1686784945 & 0.16331659196 & 0.131177958069\\
+Largest width & 1.2977500565 & 0.26362074968 & 0.131390743075\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Proof}Consider the quadrant $U,V\ge0$. Put $\sigma=1+H^2+t^2$. For $H_s\le H\le2$ let $J=H+tg'$ with $t=g(H)$. Then
+\[
+ \frac{\dd V}{\dd H}=\frac{4J}{\sigma^2},\quad
+ k'=\frac{\sigma g'}{2J}-t,\quad
+ k''=\frac{\sigma^3}{8J^3} F,\quad
+ F=Hg''-g'(1+g'^2).
+\]
+Using the derivative enclosures in Appendix~\ref{s:cert}, \file{phase_geometry.py} verifies $J>0$. The panels indexed below 11 have $F>0$, those above 11 have $F<0$. On panel 11 the endpoint signs are opposite and $F'=Hg'''-3g'^2g''<0$. The enumeration starts at zero. A panel with negative derivative needs only the relevant endpoint sign.
+
+On the upper arc, use $J=t+Hh'$ and differentiate in $t$. Now $J'=1+h'^2+Hh''<0$ by the same program. By symmetry $J(0)=0$, hence $J<0$ for $t>0$. We have $\dd V/\dd t=4J/\sigma^2$ and $k''=-\sigma^3J'/(8J^3)<0$. This gives a single outer boundary for each $V$, with the axis inside.
+
+At the seam, reflection in the unit circle exchanges the two periods, preserving their half-sum. It preserves singularity of the centered shift Hessian. Its zero set is locally a unique analytic arc transverse to the seam by $J>0$, giving the even extension and $k'(0)=0$. Since $k$ ends at zero, the sign change of $k''$ implies a unique positive interior maximum. Bisection isolates it on panel 20 and verifies the bounds on $\kappa$ and the widths.
+
+\conttopic{Component geometry}{Four boundary contacts are possible}\label{s:four}
+\theo{Proposition 6}A complete geodesic meets a given centered component in at most two closed intervals, possibly points, with at most four boundary contacts. One interval suffices if the geodesic crosses the associated Farey edge.
+
+\pict{neck}{2}{The horizontal axis represents $V$ in both panels. The full component at left has unequal axis scales. At right the magnified width reveals a shallow minimum. The dotted segment replaces the intervening boundary in the convex hull.}
+
+\lead{Proof}The case of constant $V$ is immediate. By reflection take $U=b+mV$, $b,m\ge0$. Both $k(V)-b-mV$ and $k(V)+b+mV$ must be nonnegative. If $m\ge\kappa$ the first function decreases strictly on $[-V_i,V_*]$ and is strictly concave to the left. Its superlevel set is an interval or empty. By symmetry so is the other. Each function is strictly positive between any two distinct zeros enclosing a nonnegative interval. For $m>\kappa$ any passage of positive length has transverse ends, including a possible contact at the tips where the tangent has constant $V$.
+
+If $m<\kappa$ and $b\le m$, both inequalities are strict for $|V|\le V_i$, since $2m<0.008<k(0)$. Both functions are strictly concave on each remaining side. This too gives just one interval. These cases include every line crossing $U=0$.
+
+Finally if $m<\kappa$ and $b>m$, only $k(V)-mV-b$ matters. Its derivative first decreases, then increases, then decreases. Thus there are at most four roots and at most two nonnegative intervals. For the two nonnegative roots $v_1<v_2$ of $k'=m$, two transverse visits occur precisely when
+\[
+ k(v_1)-mv_1<b<k(v_2)-mv_2 .
+\]
+Indeed the left maximum is at least the right one. The test includes $m=0$ with $v_1=0$.
+
+\lead{Sharpness}The line $U=19/145$ lies strictly between $k(0)$ and $k(V_w)$. It meets the boundary at $V\simeq\pm0.11370128,\ \pm0.34311652$. Each visit lasts about $0.24580990$. On $U=b$ signed distance is $\arcth(V/\sqrt{1-b^2})$ up to a constant. Section~\ref{s:sharp} realizes this line as a limiting angular path.
+\topic{Almost every ratio}{Angular averages}\label{s:stat}
+Write $g_2=g(2)$. The half-domain $0\le t\le1/2$, $H^2+t^2\ge1$ has area $\pi/6$ for the invariant area element $\dd t\,\dd H/H^2$. Let $A$ be the area of its centered part, and $L$ the length of the true switching arc in that domain, excluding cuts made by reduction. Integration gives
+\begin{align}
+ A&=\int_{H_s}^{2}\frac{g(H)}{H^2}\dd H-\frac{t_s}{H_s}+\arcsin t_s+
+             \frac{g_2}{2}-\int_0^{g_2}\frac{\dd t}{h(t)},\label{e:area}\\
+ L&=\int_{H_s}^{2}\frac{\sqrt{1+g'(H)^2}}{H}\dd H+
+            \int_0^{g_2}\frac{\sqrt{1+h'(t)^2}}{h(t)}\dd t .\label{e:length}
+\end{align}
+The correction at the bottom removes the part inside the unit circle. The upper integrals use the regular inverse graph. Appendix~\ref{s:integrals} gives
+\[
+ \begin{aligned}
+ 0.10158042157360236354&<A<0.10158042157360236356,\\
+ 0.84909065525674638&<L<0.84909065525674642 .
+ \end{aligned}
+\]
+
+\subsection{Transferring ergodicity to a family of semicircles}
+Take the quotient by the subgroup of determinant-one integer matrices congruent to the identity modulo two, identifying $\pm I$. It has index six in $\mathrm{PSL}_2(\Z)$, preserving the three nonzero half-period labels. There are no cone points. The determinant condition for odd diagonal and even off-diagonal entries gives trace congruent to two modulo four, excluding elliptic elements.
+
+We use ergodicity of the geodesic flow on a complete finite-area hyperbolic surface and the pointwise ergodic theorem \cite{hopf}. Almost every unit tangent vector for normalized Liouville measure has a forward orbit equidistributed for that measure. One first takes a common full-measure set for a countable dense family of compactly supported continuous functions, then uses uniform approximation and the fact that the limit is a probability measure.
+
+The initial vectors in \eqref{e:ray} form a null set. To transfer the conclusion, lift to the upper half-plane. In local coordinates given by the past and future endpoints and a time coordinate, Liouville measure has smooth positive density. By Fubini, almost every real future endpoint admits an equidistributed ray. Any two rays to that endpoint become asymptotic in the unit tangent bundle after a fixed time shift. Move the endpoint to infinity and align heights on the two upward vertical lines to see this directly. The conclusion therefore holds for the prescribed ray for almost every $R$.
+
+The centered set has null boundary. Its fraction of time is $6A/\pi$. The deck group permutes the three labels transitively, giving the asserted equal fractions. In the unmarked shape diagram all three labels are represented by the same reduced half-sum.
+
+For example, the half-sum for new periods $a+b\zeta,c+d\zeta$ reads as the residue pair $((a+c)/2,(b+d)/2)$ in the old basis. Reduction can therefore convert a centered shift into an edge midpoint. Each of the three time proportions is about $0.0646681$. The split pair occupies the remaining proportion $1-6A/\pi$.
+
+\conttopic{Almost every ratio}{Counting crossings and double visits}
+For a unit tangent vector $v$, let $n(v)$ count transverse crossings during the next unit of time. This function is bounded with compact support. Indeed the boundary is compact in the quotient. Above a compact set only a locally finite family of components occurs. Unit segments starting in compact charts encounter a uniformly bounded number of lifts, with at most four contacts per lift by Proposition 6. Only tangent contacts and endpoints on the boundary can give discontinuities, up to finitely many arc joins in the quotient. These initial vectors have measure zero.
+
+For area $V_0$ and total boundary length $B_0$ on the cover, use arclength along the boundary, relative angle $\alpha$ to the tangent and arrival time as coordinates. The normal speed is $|\sin\alpha|$. Invariance of Liouville volume gives the flux formula, counting multiple arrivals separately,
+\[
+ \int n\,\dd\mu=\frac{B_0}{2\pi V_0}\int_0^{2\pi}|\sin\alpha|\dd\alpha
+ =\frac{2B_0}{\pi V_0}=\frac{12L}{\pi^2}.
+\]
+Here $B_0=6(2L)$ and $V_0=6\pi/3$. Related return counts for geodesic boundaries appear in \cite{haas}. Averaging $n$ along an orbit counts each crossing for one unit of time except at the ends, with a bounded error. Tangency can also be excluded directly in the given family. On each lifted analytic boundary arc $|\zeta|$ is nonconstant by Proposition 6. Its critical values and endpoint values yield at most countably many radii over all lifts. This proves Theorem 1.
+
+\subsection{How rare are two visits to the same component?}
+Klein convexity is hyperbolic convexity. The convex hull of $K$ replaces $k$ by $k(V_w)$ on $|V|\le V_w$. Let $l$ be the boundary length from $V=0$ to $V=V_w$ on the right side. Put
+\[
+ \Delta=l-\arcth\frac{V_w}{\sqrt{1-k(V_w)^2}}\simeq6.36674592214\times10^{-7}.
+\]
+The perimeters of $K$ and its hull are $4L$ and $4(L-\Delta)$. A complete line enters the interior of the hull precisely when it enters the interior of $K$. Indeed in the forward implication one can join interior points of $K$ on opposite sides within the interior.
+
+Let $J(S)$ count the distinct marked components entered and $J_2(S)$ those entered twice. Apply the same flux calculation to the hulls, counting each copy even at overlaps. Each has edge stabilizer of order two in the sense of indexing by unoriented edges. Overlap multiplicity is bounded by proper discontinuity and compactness of one hull. Each noncoincident line has at most two hull contacts. Coincident lines are a null exception and give countably many radii. End effects are bounded. Thus almost everywhere
+\[
+ \frac{J(S)}S\to\frac{6(L-\Delta)}{\pi^2},\qquad
+ \frac{J_2(S)}S\to\frac{6\Delta}{\pi^2},\qquad
+ \frac{J_2(S)}{J(S)}\to\frac{\Delta}{L-\Delta}\simeq7.49831676596\times10^{-7}.
+\]
+The final ratio lies between $7.4983167659$ and $7.4983167661$ in units of $10^{-7}$. It is a fraction of distinct components, with no normalization by visit duration.
+\topic{All length ratios}{Continued fractions and three edges per triangle}
+For a positive rational $R=p/q$ in lowest terms, take $q\zeta-p$ as first period. The new height satisfies
+\[
+ H'=\frac{\Im\zeta}{|q\zeta-p|^2}=\frac{\cot(\theta/2)}{2pq}.
+\]
+Hence $s>\log(2pqH_*)$ suffices for the split phase. We now assume $R$ irrational. One may invert a ratio below one and reflect, so we start above one.
+
+\subsection{Coding the ray}
+After a finite initial part, each run has endpoints $-\beta,A+c$ with $0<\beta,c<1$ and $A$ the current ordinary continued-fraction digit. The geodesic moves from $X=0$ to $X=A$ above all semicircles $[j,j+1]$ for $0\le j<A$. Thus each traversed triangle has the two vertical sides and the semicircle as its third side. In the last triangle apply
+\[
+ \zeta\longmapsto1/\overline{\zeta-A}.
+\]
+This takes the exit side to the imaginary axis and sends the endpoints to $-1/(A+\beta),1/c$. Starting with $-R,R$ yields the regular continued-fraction algorithm \cite{series}. In particular the backward parameter is below one after the first run.
+
+The ray meets no edge twice and the tessellation is locally finite. Hence the tests in later runs concern arbitrarily late parts of the ray. Conversely, an intersection found on the whole line at a specified edge lies in the adjacent triangles. A third edge which is not crossed can only contribute in the traversed triangle. Each component is compact. Infinitely many interior entries therefore force arbitrarily late open intervals of both phases.
+
+\subsection{A test for a crossed edge}
+Move the edge to the imaginary axis. Write the endpoints as $-b,a$ with $a,b>0$, and put $h_0=ab,\ \sigma=|a-b|$. After reflection the circle has equation $X^2+Y^2=h_0+\sigma X$. For $h_0<1$ invert and reflect to replace $(h_0,\sigma)$ by $(1/h_0,\sigma/h_0)$. Now $h_0\ge1$. Define
+\[
+ r^2=H^2+g(H)^2,\qquad
+ M(\sigma)=\max_{H_s\le H\le H_*}\bigl\{r^2+\sigma g(H)\bigr\}.
+\]
+The line misses $K$ exactly when $h_0>M(\sigma)$, and enters its interior when $h_0<M(\sigma)$. Indeed the maximum of $|z|^2-\sigma X$ on $K_+$ is attained on its left boundary. The inverted half contributes at most the same value by $|z|^2\ge1$ on $K_+$. At $i$ the expression is one. Use the connected interior, treating $h_0=1$ directly at $i$. In particular $M(\sigma)\ge H_*^2>9/2$.
+
+We next give quantitative exclusions that serve both the qualitative classification and the lower bound for recurrent visits. A later strict comparison will eliminate the possibility of infinitely many contacts with no late interior entries.
+
+\conttopic{All length ratios}{Forcing alternation by passages of definite length}\label{s:force}
+Put $c_0=2\times10^{-23}$. Suppose that after some time no centered visit has duration above $c_0$. This includes a ray that only touches boundaries. In the Klein disk
+\begin{equation}\label{e:metric}
+ \dd s^2=\frac{\dd U^2+\dd V^2}{1-U^2-V^2}
+ +\frac{(U\dd U+V\dd V)^2}{(1-U^2-V^2)^2}.
+\end{equation}
+Thus a passage is at least as long as its change in $V$. Since $K\cap\{V\ge0.17\}$ is convex by Lemma 5, two interior points there with $|\Delta V|>c_0$ suffice for exclusion. All paired points below have $V>0.17$ and $|\Delta V|>0.001$, checked by \file{angle_limsup.py} using the certified boundary graphs.
+
+At every sufficiently late crossed edge the original $h_0$ must satisfy $h_0>9/2$ or $h_0<2/9$. Otherwise after possible inversion the crossing has $U=0$ and $0\le V\le7/11$. The rectangle $|U|\le0.01,\ |V|\le0.64$ is inside $K$ by the width at zero and the upper-arc point $t=1/32$. This already gives a passage of length at least $0.001$.
+
+In a run $A\ge2$ let $a=A+c$, so $h_0=a\beta$ at entry. Suppose $h_0<2/9$.
+\begin{itemize}\setlength\parskip{1pt}\setlength\itemsep{1pt}
+\item For $A=2,3$ the next edge has $1<(a-1)(1+\beta)<9/2$.
+\item For $A\ge4$ use the inverted line. At $H=1.85,1.86$ we have $t=g(H)>1/4$, $1<r^2<3.6$. Hence $h_0r^2<1$ and $h_0r^2+(a-\beta)t>At>1$. This places
+\[
+ U=\frac{2(h_0r^2-1)}{(a-\beta)(1+r^2)}
+\]
+strictly between $-k(V)$ and zero at both points.
+\end{itemize}
+Thus $h_0>9/2$, forcing $A\ge4$. If $A=4$ then $\beta>0.9$. At $t=0.18,0.19$ on the upper arc we have $r^2<4.5$ and $r^2+4t>5$. The expression $a\beta-(a-\beta)t$ increases in $a,\beta$ here. Even at $a=5,\beta=1$ it is less than $r^2$, giving two interior points on the original line, a contradiction.
+
+The exit has the same test by reversing the run. Two consecutive digits at least two would require reciprocal values at their common edge both above $9/2$. Two consecutive ones give $1/2<h_0<2$ at the second entry. Thus we have eventual alternation of ones and digits $A\ge5$. In particular $\beta,c>5/6$ on a sufficiently late large run, since each tail begins with a one and then a digit at least five.
+
+\lead{Other sides in a large run}For $1\le j<A$ the height squared on $X=j$ is the product of the two horizontal distances to the endpoints. This product is concave in $j$, so the smallest internal value occurs at an end of the integer range.
+
+It follows that
+\[
+ h_0=(j+\beta)(A+c-j)>\tfrac{11}6(A-1+5/6)>H_*^2+t_m^2+(A+1)t_m\ge M(\sigma).
+\] At entry and exit $h_0>(5+5/6)(5/6)>4$. The arc stays above height two throughout the large run. Each semicircle component, the image by $z\mapsto j+z/(1+z)$, is below $1/(2(1-t_m))<1$. Only the intervening runs of length one remain.
+
+\conttopic{All length ratios}{Two comparisons for a run of length one}\label{s:sharp}
+Let consecutive large digits be $A,B$. In the intervening triangle the endpoints are $-1/L_1,1+1/L_2$, where $L_1=A+\beta_A$ and $L_2=B+c_B$. Here $\beta_A$ comes from the past and $c_B$ from the future. Both exceed $5/6$. Reflect if necessary to have $L_1\le L_2$. Put
+\[
+ f(x)=\frac{x}{1+x},\quad P=1+L_1,\quad Q=1+L_2,\quad t=g(H).
+\]
+Consider the following expressions on $H_s\le H\le H_*$:
+\begin{align}
+ B_1(H)&=L_1 f(L_2)-r^2-(L_1-f(L_2))t,\label{e:first}\\
+ B_2(H)&=Q/P+r^2-(Q+1/P)t.\label{e:third}
+\end{align}
+If both are strictly positive everywhere all three components are missed. A strictly negative value of either gives an interior hit.
+
+\lead{Two crossed edges}The representation with $h_0>1$ for one edge has $h_0=L_1f(L_2)$ and $\sigma=L_1-f(L_2)$. The other exchanges $L_1,L_2$. With $\delta=L_2-L_1$ the increases are
+\[
+ \Delta h_0=\delta f(L_1)f(L_2),\qquad
+ \Delta\sigma=\delta\left(1+\frac1{PQ}\right).
+\]
+Since $f(L_1)f(L_2)>25/36>(37/36)t_m$, the first order gives the smaller expression pointwise. Also $B_1$ increases with either parameter.
+
+\lead{Third edge}The map $z\mapsto-\bar z/(1-\bar z)$ sends the semicircle to the imaginary axis and the endpoints to $1/P,Q$. The new equation is
+\[
+ X^2+Y^2+Q/P-(Q+1/P)X=0,\qquad
+ U_{P,Q}(V)=\frac{P+Q+(P-Q)V}{PQ+1}.
+\]
+The circle expression is positive at $i$, and is minimized at each height in $K_+$ at $X=t$. Multiplication by $P$ gives $J=Q+Pr^2-(PQ+1)t$. On the inverted half the corresponding sign is that of $P+Qr^2-(PQ+1)t$, at least $J$. This proves the test. If $J\le0$ then $Pt>1$ and $Qt>r^2$, so increasing either parameter makes $J$ strictly smaller. For a digit at least 28, take $P=41/6,\ Q=179/6$ as lower bounds. At $H=1.70,1.71$ both values are negative, providing the two separated points of Section~\ref{s:force}. The eventual alphabet is therefore $5,\ldots,27$.
+
+\lead{Realizing four contacts}For $R=[\overline{5,14,1,14}]$ inspect the middle one between two 14s. The limiting backward and forward tails give $P=Q=15+x$ with $x=[0;\overline{5,14,1,14}]$. Substitution yields $76P^2-1160P+76=0$, hence $U=19/145$. The backward tail converges by contraction over a period. The four transverse hits persist in every sufficiently late copy of this triangle. This proves sharpness in Proposition 6 for the prescribed angular paths.
+\topic{The finite rule}{Certifying a finite list of blocks}\label{s:blocks}
+For the alternating tail with $5\le a_i\le27$, reading one more digit $a$ from either end toward the middle updates a tail by
+\[
+ x\longmapsto f(a+x)=\frac{a+x}{a+1+x}.
+\]
+All sufficiently late tails lie in $[35/41,28/29]$, by one application to $[5/6,1]$. For a block of $2j$ large digits, apply these maps from the two ends to the central pair, beginning with this interval. Add the two central digits to obtain rational intervals for $L_1,L_2$. Sorting preserves the coordinatewise order of the bounds.
+
+\lead{Test}The program \file{angle_rules.py} starts with 276 unordered pairs. At each stage evaluate lower and upper parameter pairs using the monotonicities of Section~\ref{s:sharp}.
+\begin{itemize}\setlength\itemsep{1pt}\setlength\parskip{1pt}
+\item Pass if $B_1>0$ everywhere at the lower pair and $B_2>0$ everywhere at the upper.
+\item Forbid if $B_1<0$ somewhere at the upper pair or $B_2<0$ somewhere at the lower.
+\item Otherwise add one digit at each end in all possible ways, omitting blocks that contain a shorter forbidden block in either direction.
+\end{itemize}
+The only initially undecided pairs are $(5,7),(5,8),(5,27),(8,18),(12,14)$. The calculation ends at 44 large digits with 12,844 distinct blocks tested. Of these, 5,015 pass, 812 are forbidden by the crossed-edge test, 6,920 by the third edge and 97 need extension. There are no undecided leaves. Appendix~\ref{s:integrals} explains the strict signs.
+
+\pict{tests}{3}{The limiting paths for $[\overline{a,1}]$. At a crossed edge $h_0=\sigma=a$. For the third edge $P=Q=1+(a+\sqrt{a^2+4a})/2$. The two tests exclude opposite ends of the alphabet.}
+
+Consequently a tail with no late interior entries must avoid all forbidden blocks eventually. Conversely an avoiding tail allows every sufficiently late central pair to be expanded until a passing block is reached. The comparisons are strict, excluding even tangencies. This proves the dichotomy in Theorem 2. Any mixture of $6,\ldots,13$ separated by ones passes. A constant large digit works exactly in this range, as checked by \file{angle_periods.py}.
+
+\conttopic{The finite rule}{Why a shorter window cannot suffice}\label{s:window}
+Write $D$ for the following 42 large digits, in order across the two rows:
+\begin{center}\small\ttfamily
+6 17 8 9 8 8 16 7 7 10 8 13 13 5 8 5 8 11 9 7 8\\
+18 7 8 12 7 6 19 6 8 17 6 12 10 8 14 5 8 11 14 9 12
+\end{center}
+Use the block names $U=D(5,13),\ V=D(6,6),\ Z=D(5,8)$, with parentheses denoting concatenation. Form periodic sequences $UZV$ and $UVZ$ and insert a single 1 after every large digit. The ordinary digit strings have period 264. The former avoids the list while the latter contains
+\[
+ \Ti=(13)D(6).
+\]
+These assertions are exact cyclic searches in \file{angle_periods.py}. We also give a direct test of the two orbits below.
+
+Any window of at most 43 large digits that crosses a seam sees at most 42 digits of the next block. They are independent of its identity. Thus starting block and position suffice to identify the window in either period, giving equal counts. After inserting ones, every window of length at most 86 contains at most 43 large digits. All these counts also agree. No rule of eventual avoidance of such windows can distinguish the ratios. The longest listed block spans $44+43=87$ ordinary digits. The alphabet and alternation require only shorter tests, completing the window claim.
+
+\pict{rare}{4}{Each of the three blocks in a period begins with the same 42 large digits $D$. At the central comparison of the second block the two almost tangent paths have opposite signs. The plotted quadratics are local approximations. The proofs use uniform enclosures and direct pointwise lattice sums.}
+
+\lead{Meaning of the bound}This is a restriction on the largest consecutive forbidden pattern. A finite prefix of a general irrational cannot decide which infinite tail follows. The proof does not assert minimality of the number of list entries or of the number of internal states needed by a streaming algorithm.
+
+\conttopic{Two periodic orbits}{A direct measurement of the rare visit}\label{s:rare}
+For either ordinary period $c_0,\ldots,c_{263}$ let
+\[
+ M=\prod_{j=0}^{263}\begin{pmatrix}c_j&1\\1&0\end{pmatrix},\qquad
+ \ell=2\arcch\bigl(\mathrm{tr}(M)/2\bigr).
+\]
+The matrix has determinant one and fixes the two endpoints of the limiting geodesic. The attracting one is the prescribed purely periodic number. A full run acts by $M^{-1}$ in reduced coordinates. By diagonalization the translation length is $\ell$. Both periods have $\ell\simeq632.57683898118633$, differing by about $1.9703\times10^{-91}$.
+
+For a large digit at index $i$ the past is read starting at $i-1$ toward the left and the future of its neighbor starting at $i+2$ toward the right. Solve the quadratic fixed-point equation for each cyclic product of the increasing maps in Section~\ref{s:blocks}. This gives $L_1,L_2$ by adding the central pair. In \file{angle_rare.py} we evaluate \eqref{e:first} and \eqref{e:third} in \emph{both} orders at every intervening triangle, 528 tests per period. This calculation does not read the forbidden list.
+
+Except for six local subintervals, the residuals exceed $10^{-38}$. The exceptional comparisons are all $B_2$ for $(8,18)$. Their minima are approximately
+\begin{center}\small
+\begin{tabular}{@{}rrr@{}}
+\toprule
+Large-digit index, starting at zero & $UZV$ & $UVZ$\\\midrule
+20 & $1.01691\times10^{-43}$ & $5.83811\times10^{-44}$\\
+64 & $9.68893\times10^{-46}$ & $-6.68259\times10^{-46}$\\
+108 & $5.68090\times10^{-44}$ & $1.01756\times10^{-43}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+On the exceptional subinterval take the high-precision polynomial $p$ from Appendix~\ref{s:integrals}. We verify $p''>0$ and use $p(z)-2|p'(z)|\le\min p\le p(z)$ for a trial point $z$ in the normalized interval, adding the uniform error. The line for the negative entry has slope magnitude above $1/250$, so Proposition 6 gives exactly two transverse contacts. From the two ends we bisect toward the negative point 118 times. Direct summation in \file{phase_points.py} on the actual circle with Fourier cutoff 140 verifies the determinant signs at all four final bracket endpoints and the six trial points.
+
+For contacts $(t_i,H_i)$ on the same arc, their time separation is
+\[
+ w=2\arcsh\frac{\sqrt{(t_2-t_1)^2+(H_2-H_1)^2}}{2\sqrt{H_1H_2}}.
+\]
+This gives $1.84148550646216570<w\,10^{23}<1.84148550646216571$. By the common forward endpoint argument the original ray shadows the limiting orbit in the unit tangent bundle. Each compact cycle is clear of other contacts, so late cycles retain exactly two crossings and their durations converge. The limiting centered fraction in the second example is $w/\ell\simeq2.91109\times10^{-26}$.
+\topic{Extremal duration}{A lower bound for recurrent visits}
+We prove Theorem 3. It suffices to consider a recurrent ratio with $W(R)<c_0=2\times10^{-23}$. By Section~\ref{s:force} and the third-edge exclusion of large digits, the tail alternates between ones and digits in $[5,27]$. The next step reduces the entire forbidden list to one possible source of recurrent short visits.
+
+\subsection{Quantitative witnesses for 7,731 blocks}
+For each listed block other than $\Ti$ up to reversal, the program \file{angle_limsup.py} verifies a pair of interior points as in Section~\ref{s:force}. The test uses the extreme tails for that block. The two boundary parameters used to locate the points work for every choice of the tails.
+
+For each of 6,919 third-edge blocks take $P,Q$ at the lower endpoints and verify $B_2(H)<0$ at both points. This puts $U_{P,Q}(V)$ strictly between zero and $k(V)$. Monotonicity preserves the sign. For each of 812 crossed-edge blocks take $L_1,L_2$ at the upper endpoints and verify $B_1(H)<0$ and $r^2<4.7$. Since $h_0=L_1 f(L_2)\ge(35/6)(35/41)>4.7$, the value
+\[
+ U=\frac{2(r^2-h_0)}{(1+r^2)(L_1-f(L_2))}
+\]
+is strictly between $-k(V)$ and zero in the whole parameter box.
+
+In every case the two values of $V$ exceed $0.17$ and differ by more than $c_0$. The search uses a trial point and two small displacements in the graph parameter. The actual intervals, sign tests and separation use ball arithmetic. Consequently, in every sufficiently late part of the tail the only possible forbidden blocks are $\Ti$ and its reverse. By Theorem 2 they must occur infinitely often.
+
+\subsection{Least continuations}
+Take any subsequence of these occurrences going to infinity, reversing the surroundings as needed so that the central digits are $(8,18)$. Pass to a subsequence on which each fixed neighborhood eventually agrees. The resulting two-sided word contains no other forbidden block. The maps of Section~\ref{s:blocks} have derivatives bounded by $1/36$, so the parameters converge. They are increasing maps with disjoint ordered images. To minimize each parameter we read lexicographically from the center outwards.
+
+The smallest continuation outwards past the leftmost 13 is $5,8,5,8,\ldots$. Indeed $(5,5),(5,6)$ are forbidden, and for $a=8,13$ and each $5\le j\le27$ at least one of $(a,5,7,j)$ or $(7,j)$ is forbidden. Past the rightmost 6 the least continuation is $6,6,\ldots$ since $(6,5)$ is forbidden. They are simultaneously possible. The cyclic word
+\begin{equation}\label{e:pad}
+ (8,5)^{44}\,\Ti\,(6)^{44}
+\end{equation}
+has only the indicated occurrence. This finite search proves the infinite extension too, since the maximum forbidden length in large digits is 44.
+
+\conttopic{Extremal duration}{Why the least tails give the shortest time}
+Let $P_*,Q_*$ be given by these two infinite continuations, found from their quadratic fixed points followed by 21 inward updates on each side. The central digits contribute $8+1$ and $18+1$ after the updates. The direct calculation in Section~\ref{s:rare} gives a negative minimum of $B_2$, approximately $-6.63532\times10^{-46}$. Again the slope magnitude exceeds $1/250$. The two transverse endpoints give the passage duration $\wi$ bracketed in Theorem 3.
+
+For any of the limiting words just considered,
+\[
+ 9<P<10,\quad19<Q<20,\quad P\ge P_*,\quad Q\ge Q_*,\quad
+ d=(P-P_*)+(Q-Q_*)\le 2\cdot36^{-21}.
+\]
+The two limiting contacts for the least tails are at $v_1<v_2$ between $0.439$ and $0.440$ in $V$. On $I=[0.437,0.441]$ the bound $|k'|<0.1$ follows from the checks at $H=1.58,1.59$ and strict concavity. For $U=U_{P,Q}(V)$ we have throughout this box
+\[
+ \partial_P U=\frac{1+V-Q^2(1-V)}{(PQ+1)^2}<-\frac1{400},\qquad
+ \partial_Q U=\frac{1-V-P^2(1+V)}{(PQ+1)^2}<-\frac1{400}.
+\]
+For $d>0$ the line has moved inward by at least $d/400$ over $[v_1,v_2]$. Since $|(k-U)'|<2$ the passage extends to the right by at least $d/1600$.
+
+It remains necessary to account for the change in speed. Write $U=aV+b$ and take the orientation of increasing $V$. By \eqref{e:metric},
+\[
+ \frac{\dd s}{\dd V}=
+ \frac{\sqrt{1+a^2-b^2}}{1-V^2-(aV+b)^2}.
+\]
+Here $|a|<0.07$, $0<b<0.18$, $0<U<0.18$. Each partial derivative of $a,b$ in $P,Q$ is smaller in magnitude than $0.02$. Thus each partial derivative of the speed in these parameters is smaller in magnitude than 10, and the speed is at least one. The possible loss on the original interval is at most $10d(v_2-v_1)\le10d\wi$, strictly less than $d/1600$. The inequality in duration is strict for every $d>0$.
+
+Every limiting line obtained in this way has a transverse passage and no second visit to this component. Transversality and compactness give convergence of the actual passage times along the subsequence. We have proved the universal lower bound, with equality requiring both least continuations at every subsequential limit.
+
+\lead{Individual visits}For an isolated short visit, translate $K$ by a positive integer and let $R$ approach the largest modulus there from below. The maximum is reached at finitely many boundary points by analyticity and Proposition 6. The intersected arcs shrink to points. Radii can be chosen from the typical set in Theorem 1. This explains the need for a limsup.
+
+\conttopic{Extremal duration}{Attainment and rigidity}\label{s:equality}
+Take the consecutive concatenation of
+\begin{equation}\label{e:growing}
+ (8,5)^n\,\Ti\,(6)^n,\qquad n=44,45,46,\ldots,
+\end{equation}
+then insert a 1 after each large digit. The check in \eqref{e:pad} proves that there is just one forbidden occurrence per displayed block. Every fixed neighborhood of these occurrences eventually agrees with the least two-sided continuations.
+
+We show there are no additional late visits. The exhaustive rule construction discards a block without testing its central triangle only if a shorter forbidden block occurs. No shorter one occurs here. Thus every sufficiently late central triangle either passes or detects the unique $\Ti$ at length 44. In the latter case $(8,18)$ is the central pair. The crossed edges are safe by
+\[
+ L_1 f(L_2)>8,\qquad r^2+(L_1-f(L_2))t<4.7+9\cdot0.257<8 .
+\]
+The third-edge line has just one transverse passage. The interiors of large runs have already been excluded. Consequently $w_j\to\wi$, proving attainment.
+
+\theo{Corollary 7 (equality cases)}A recurrent ratio has $W(R)=\wi$ precisely when both of the following hold.
+\begin{enumerate}\setlength\itemsep{2pt}\setlength\parskip{1pt}
+\item Eventually its digits alternate as in Theorem 2. The only forbidden occurrences in the large digits are $\Ti$ or its reversal.
+\item Orient each such occurrence as $\Ti$. For each fixed radius the outward continuations to this radius agree, at all sufficiently late occurrences, with $5,8,5,8,\ldots$ on the left and $6,6,\ldots$ on the right.
+\end{enumerate}
+Necessity follows from the subsequence argument and strict comparison of durations. Sufficiency follows by the preceding central-triangle test and continuity. The least two-sided extension contains no second forbidden block. Thus the separations between successive occurrences must diverge. This rules out equality for any eventually periodic irrational. Repeating a fixed block from \eqref{e:growing} instead, and taking $n\to\infty$, gives periodic approximations with $W(R)\to\wi$.
+
+\lead{Frequencies at equality}Each large run takes at least $1/15$ unit of time just to traverse $1\le X\le2$, since its semicircle has height at most 15. In the equality cases the gaps between visits therefore tend to infinity, while their lengths converge to a positive constant. Both the time proportion of centering and the number of switches per unit time tend to zero. Thus zero switching rate alone cannot characterize the eventual split phase.
+
+\lead{Angular interpretation}For consecutive entry and exit angles $\theta_1>\theta_2$ at small angles, the exact duration is $\log(\tan(\theta_1/2)/\tan(\theta_2/2))$. Hence in an equality case the ratio $\theta_1/\theta_2$ tends to $\exp(\wi)$. This is a bound on relative angular widths. The absolute widths of visits can tend to zero even when the logarithmic durations approach a positive number.
+\topic{Exceptional ratios}{Dimension by a finite positive-operator test}\label{s:dim}
+This section proves the dimension claim in Theorem 2. Transfer inequalities for continued-fraction sets have been used, for example, by Pollicott and Vytnova \cite{pv} and Matheus et al.\ \cite{mmpv}. We give the needed comparison for the present graph without an irreducibility assumption.
+
+For a legal large-digit sequence put $x=[0;1,a_1,1,a_2,\ldots]$ and $u=1-x$. Removing one large digit gives the maps
+\[
+ F_a(z)=\frac1{a+2-z},\qquad I=[0,3/20].
+\]
+Their images in $I$ are disjoint with positive gaps, and $29^{-2}\le F_a'<1/40$. Let $\kl$ be the limit set of allowed infinite strings. Finite continued-fraction prefixes act by bi-Lipschitz maps on the relevant compact intervals. There are countably many prefixes and countably many rationals, so $\dim_{\rm H}\kl=\dim_{\rm H}\ex$. Prepending a sufficiently long fixed prefix places a copy in any chosen interval.
+
+Write $F_w=F_{a_1}\circ\cdots\circ F_{a_n}$ and $I_w=F_w(I)$ for a word $w$. The variation of $\log F_w'$ is at most $|I|\sum_{j\ge0}40^{-j}$ since $|(\log F_a')'|<1$. This gives a common distortion bound $C$ comparing the derivatives at any two points and hence comparing $|I_w|$ to $|I|F_w'(z)$.
+
+\subsection{Encoding the legal strings}
+Include both orientations of every forbidden word. A state remembers the longest suffix of the letters read that is a prefix of a forbidden string. The empty suffix is allowed. At each step reject a word if \emph{any} forbidden suffix has just been completed. Use breadth-first failure links to inherit such flags. Delete states without arbitrarily long continuations. Refine equivalence classes of retained states by the destinations, or rejection, for each of the 23 digits until the partition stabilizes. Equivalent states then permit identical futures. The result in \file{angle_dimension.py} has 5,960 states and 49,914 labelled edges. From the initial state $o$ each word determines at most one path.
+
+The order in the operator below is reversed. Reversal preserves avoidance. For upper bounds we must also address the deletion step. Discard from an infinite legal word a prefix longer than the untrimmed state count. The reverse of any prefix of the remaining tail can then be extended by the reversed discarded prefix. By repetition of a state this path can continue indefinitely. It survives deletion. The discarded finite prefix does not affect dimension.
+
+\subsection{The transfer operator}
+For $s>0$ and a positive continuous function $f_i$ at each state use
+\[
+ (\mathcal L_s f)_i(z)=\sum_{i\xrightarrow{a}j}(a+2-z)^{-2s} f_j(F_a(z)).
+\]
+Here $s$ denotes a dimension exponent only within the comparison. For a fixed $z_0\in I$, $Z_n=(\mathcal L_s^n\mathbf1)_o(z_0)$ is the sum of $s$-powers of derivatives for the reversed path words.
+
+\conttopic{Exceptional ratios}{Upper and lower estimates by integer arithmetic}
+If $\mathcal L_s f<f$ everywhere, compactness gives $\mathcal L_s f\le\lambda f$ for $\lambda<1$. Then $Z_n=O(\lambda^n)$. By the preceding deletion argument and bounded distortion the $s$-powers of the covering lengths tend to zero. This gives the upper bound.
+
+If $\mathcal L_s f>f$, choose $\lambda>1$ with $\mathcal L_s f\ge\lambda f$. Then
+\[
+ Z_n\ge c\lambda^k Z_{n-k},\qquad c=\min f/\max f>0 .
+\]
+Assign to each reversed word the probability given by its derivative weight divided by $Z_n$. A fixed prefix $w$ of length $k$ specifies the last $k$ digits of the path. A shorter path has at most one such extension. Hence the probability of the prefix is at most
+\[
+ (\sup_I F_w')^s Z_{n-k}/Z_n\le C_1 |I_w|^s .
+\]
+Take a subsequential limit simultaneously on all cylinders. It is a probability on legal infinite strings. For a scale $\rho<|I|$ stop when $|I_w|$ first falls to $\rho$ or below. The intervals are disjoint and each has length at least $\rho/(29^2 C)$. Any interval of length $\rho$ meets boundedly many. Its mass is at most a constant times $\rho^s$, giving the lower bound by summing over arbitrary covers. Both tests are strict and persist for nearby $s$.
+
+\subsection{Checkable inequalities}
+The functions used are polynomials of degree at most 16 with nonnegative integer coefficients divided by $S=2^{152}$ and strictly positive constants. A packed integer iteration proposes the functions. The final verification uses unpacked integers only after the following directed coefficient bounds. For $m=a+2$ and input monomial $z^k$ the output is
+\[
+ (m-z)^{-2s-k}=\sum_{j\ge0}m^{-2s-k-j}\frac{(2s+k)_j}{j!}z^j ,
+\]
+where $(x)_j$ is the rising factorial. With 256-bit Arb balls the program rounds each coefficient multiplied by $S$ down and up to integers. Multiplication by the input coefficients gives a common denominator $S^2$. From term 17 onward the ratio is at most $2(3/20)/7<1/2$. The remaining tail from that term is at most twice term 17.
+
+At the lower endpoint of Theorem 2 bound $\mathcal L_s f-f$ from below, omitting the positive tail. At the upper endpoint bound $f-\mathcal L_s f$ from below, subtracting the tail bound. For each difference keep the constant and all negative higher terms evaluated at $3/20$. After multiplying by $20^{17} S^2$ all 5,960 integers for each of the two checks are strictly positive. This finishes the dimension proof. No convergence assumption for the predictor or numerical eigenvalue estimate enters the comparisons.
+\topic{Zero frequency}{Measuring sparse violations}\label{s:zero}
+For Theorem 4 write $\mathcal Z$ for the zero switching rate set, and $D_0=\dim_{\rm H}\ex$. We prove for any irrational $R$ the equivalences
+\begin{equation}\label{e:sparse}
+ R\in\mathcal Z \quad\Longleftrightarrow\quad
+ \int_0^S I(s)\dd s=o(S)\quad\Longleftrightarrow\quad B_n=o(\log q_n).
+\end{equation}
+Here $p_n/q_n$ are the convergents and $B_n$ counts violations wholly within the ordinary digits $d_0,\ldots,d_n$, counting each starting index at most once. The violations are an entry outside $\{1\}\cup\{5,\ldots,27\}$, a failure of alternation in adjacent entries, or a forbidden block from either orientation with a 1 inserted between successive large digits.
+
+\subsection{Angular time and denominators}
+Take $R>1$ after possible inversion. Let $s_n$ be the time at exit from run $n$. Up to finitely many initial entries, the height $y$ in the next edge coordinates satisfies
+\[
+ y^2=\beta(d_{n+1}+c),\qquad
+ \beta=\frac{q_{n-1}R+p_{n-1}}{q_nR+p_n},\qquad 0<c<1.
+\]
+This is the circle equation after applying the inverse convergent matrix to the endpoints $-R,R$, allowing reflection. Transforming $iy$ back gives
+\[
+ Y^{-1}=q_n^2y+q_{n-1}^2/y,\qquad s_n=\arcch(R/Y).
+\]
+Thus $Y^{-1}\ge2q_n q_{n-1}$. Also $\beta\ge1/(d_n+1)$ and $q_{n-1}/q_n\le1/d_n\le2\beta$. Hence $Y^{-1}\le3q_n^2\sqrt{d_{n+1}+1}$. In particular
+\[
+ \log q_n-O_R(1)\le s_n,\qquad s_{n-1}\le2\log q_n+O_R(1).
+\]
+
+\subsection{Local control}
+Each visit is at most the diameter of $K$. Positive-length visits number at most $N(S)+1$, giving the first implication in \eqref{e:sparse}. Conversely every late violation forces at least $\eta>0$ centered time within 100 runs of its starting index, for a uniform $\eta$. The short exclusions of Section~\ref{s:force} are local to an edge, an adjacent edge or a pair of successive runs. For a digit above 27, inspect four digits on either side. Either one of these short exclusions already applies or the comparison at $P=41/6,Q=179/6$ does.
+
+For a forbidden block check the same prerequisites in the four neighboring digits on either side. Otherwise the two entering tails belong to the compact intervals of Section~\ref{s:blocks}. For each parameter pair a positive-length closed subarc lies strictly inside the relevant component and a traversed open triangle. This remains true on a parameter neighborhood. Take a finite cover, then the minimum over the finite list. The range of 100 allows for the 87-digit block and the neighboring tests including adjacent triangles.
+
+\conttopic{Zero frequency}{From sparse violations to dimension}
+At most 201 starting indices use a given run. Dropping boundedly many end indices gives $B_n\le O_R(1)+(201/\eta)\int_0^{s_{n-1}} I(s)\dd s$. This proves the second implication. Conversely, if the 100 digits on either side of a late run and the run itself have no violation starts, each adjacent relevant test can continue to a passing block. No contact occurs.
+
+There are uniformly boundedly many contacts per run. For $A\le8$ there are at most eight triangles. For $A\ge9$ interior vertical edges have $h_0\ge A-1>H_*^2+t_m^2+(A+1)t_m$. Except in the two end triangles the height is at least $\sqrt{A-1}$, above all third-edge components. Apply Proposition 6 to at most three components per remaining triangle. Thus $N(S)\le C B_n+O_R(1)$ for $s_n\le S<s_{n+1}$. This proves \eqref{e:sparse}.
+
+\subsection{A cover of the sparse sequences}
+For a finite ordinary word $w$ let $q(w)$ be its denominator after an initial zero, and $J_w$ its continued-fraction cylinder. Matrix multiplication gives
+\[
+ (2q(w)^2)^{-1}\le |J_w|\le q(w)^{-2},\qquad
+ q(u)q(v)\le q(uv)\le2q(u)q(v).
+\]
+For any $t>D_0$ the sum of $q(w)^{-2t}$ over all length-$m$ words without internal violations tends to zero. First restrict to words admitting infinite continuations. The corresponding infinite set is compact of dimension $D_0$. Choose a finite prefix cover with sum of $q(w)^{-2t}$ below one. Indeed, given an interval cover of small $t$-cost, stop at the first cylinders shorter than each covering interval. Their lengths are comparable by bounded digits and they have disjoint interiors, so only boundedly many meet that interval. Use compactness in the symbolic space. Repeatedly cover the remaining tail. A length-$m$ prefix consists of at least linearly many complete cover words and a bounded remainder. Summing by word count gives geometric decay. For merely internally valid words remove a fixed suffix longer than the state count. Repetition along this suffix gives infinite extendibility of what remains. The deleted letters are from a finite alphabet.
+
+Choose $s>t>1/2$. For a fixed bounded digit alphabet we need only $s>t>D_0$. Take $m$ so the last sum is below $1/2$. For a small $z\in(0,1)$ we then have
+\[
+ F_m(z)=\sum_{|w|=m}z^{B(w)}q(w)^{-2t}<1,
+\]
+where $B$ counts internal violations. Indeed $F_m(1)$ is finite, bounded for unbounded digits by $(\sum_{a\ge1}a^{-2t})^m$. Take $\epsilon\log(1/z)<2(s-t)$ with $\epsilon>0$. For words satisfying $B(w)\le\epsilon\log q(w)$ we have $q(w)^{-2s}\le z^{B(w)}q(w)^{-2t}$. Breaking a length-$km$ word into $k$ blocks bounds its total cover cost after summation by $F_m(z)^k$. The eventual condition of \eqref{e:sparse} gives the stated upper bounds by countable union.
+
+\conttopic{Zero frequency}{Two lower bounds}
+The dimension $1/2$ also occurs in Good's theorem on numbers whose partial quotients tend to infinity \cite{good}. Here a restricted growing sequence already suffices for the lower bound. The upper bound in the preceding subsection covers all zero-rate ratios, including those with infinitely many small digits.
+
+Take all $[0;d_1,d_2,\ldots]$ with $j\le d_j\le2j$. Then $q_n\ge n!$ and $B_n\le n+1$, so these numbers belong to $\mathcal Z\setminus\ex$. Choose digits independently and uniformly. A length-$n$ cylinder has mass at most $1/n!$, and $q_n\le3^n n!$. Thus its length is at least $l_n=1/(2(3^n n!)^2)$. An interval of length $\rho\in[l_n,l_{n-1})$ meets at most three previous cylinders and has mass at most $3/(n-1)!=O(\rho^s)$ for any $s<1/2$. This proves the first lower bound.
+
+\subsection{Preserving dimension at the extremal duration}
+We show that the equality set of Theorem 3 alone has dimension $D_0$. It has bounded digits and belongs to $\mathcal Z$, giving the upper bound. Consider the right halves of two-sided legal large-digit sequences. They still give dimension $D_0$: a one-sided path reaches a repeated state after a finite prefix, and after that prefix its future can be extended to the left by repeating the cycle.
+
+The program \file{angle_bridges.py} verifies the following property on the uncompressed suffix graph. It constructs transitions by testing every forbidden suffix. Of 22,637 reachable states, 21,707 permit infinite continuation. The counts admitting an all-six tail after at most $j$ more large digits, for $0\le j\le4$, are
+\[
+ 18\,184,\quad20\,010,\quad20\,907,\quad21\,384,\quad21\,707 .
+\]
+Testing 44 sixes suffices by the maximum forbidden length. Thus a legal block taken from a two-sided path can be connected to all sixes at each end with buffers of length 48, including 44 terminal sixes. Use reversal for the left buffer.
+
+Split each right half into successive blocks of lengths $n^2$ for $n\ge44$. Add such buffers at both ends, choosing deterministically. Between consecutive buffered blocks insert the length-dependent string in \eqref{e:growing}. Every seam has already been checked in \eqref{e:pad} or is entirely legal. The output satisfies Corollary 7. All original digits can be read back from fixed positions.
+
+Suppose two input strings have common prefix $v$ of length $k$ up to their first difference. The input separation is at most $|I_v|$ in Section~\ref{s:dim}'s coordinates. Truncate the first output immediately before its $(k+1)$st original digit, obtaining $p$. The common output prefix cannot be longer. By separation of branch images and bounded distortion, the output distance is at least a fixed constant times $|I_p|$. The number of inserted digits is $o(k)$, uniformly. Splitting at insertions and using $|I_{ab}|\asymp |I_a||I_b|/|I|$ and the derivative lower bound gives $|I_p|\ge |I_v|\exp[-o(k)]$. Indeed $O(n^2)$ insertions occur for $\asymp n^3$ original letters. Since $|I_v|\le |I|40^{-k}$, for each $\epsilon>0$ we obtain $|I_p|\ge c_\epsilon|I_v|^{1+\epsilon}$. The inverse on the image is H\"older with every exponent below one. This proves the dimension lower bound and finishes Theorem 4. All dimensions localize by finite prefixes.
+\appendix
+\topic{Analytic certificates}{The infinite lattice sums}\label{s:cert}
+We give error estimates that justify using the boundary far below ordinary floating-point resolution. The global identification of its zero set with the phase boundary is the separate fixed-shape result of \cite{partner}. The interpolation table is not used there.
+
+At the reduced center set $T=S_3$, $B=S_6$ and form
+\[
+ D(t,H)=\det(T\nabla_q^2 B-2B\nabla_q^2 T),
+\]
+where the Hessians are Cartesian. The 24 basic quantities are the two sums, three shift Hessian entries per sum and their first derivatives along the moving center in $H,t$. For each power $p$, write $l=2p-1$ and $c_p=\pi\binom{2p-2}{p-1}/4^{p-1}$. The row sum at positive height $y$ is
+\[
+ \sum_{m\in\Z}\bigl((m+x)^2+y^2\bigr)^{-p}
+ =c_p y^{-l}\left(1+2\sum_{k\ge1}P_{p-1}(z_k)e^{-z_k}\cos(2\pi kx)\right),
+\]
+with $z_k=2\pi k y$, $P_0=1$ and
+\[
+ P_p=P_{p-1}+z(P_{p-1}-P_{p-1}')/(2p-1).
+\]
+Apply Poisson summation at $p=1$ then differentiate by $-(2py)^{-1}\partial_y$. At the center the rows are at height $jH/2$ with phase $j(1+t)/2$ modulo one. Only odd $j$ contribute shift derivatives. The zero-height row omits its origin and contributes $2\zeta_{\rm R}(2p)$, where $\zeta_{\rm R}$ is the Riemann zeta function. Combine positive frequencies by $n=jk$ to obtain the finite sums in \file{phase_model.py}. The trigonometric factors are $(-1)^n$ times a sine or cosine of $\pi nt$. For example, the two arithmetic weights are
+\[
+ 4c_p(-1)^n\sum_{j\mid n} j^{-l},
+ \qquad 4c_p(-1)^n\sum_{\substack{j\mid n\\ j\ \mathrm{odd}}}j^{-l-2}.
+\]
+The second is for the three shift Hessian components. Each shift derivative supplies one additional reciprocal row index after the frequency substitution. Shape derivatives differentiate these combined expressions.
+
+\subsection{Fourier and Taylor tails}
+If $\Re H-|\Im t|>0.858$ and $|H|<2.20$, the omitted tail for each quantity after $n=N\ge80$ is bounded by
+\begin{equation}\label{e:fouriertail}
+ \sum_{n>N} 8\cdot3^{11}\cdot6\cdot7^5\cdot40^3 n^9\,14^{-n}.
+\end{equation}
+Use the first term and the ratio bound $(1+1/(N+1))^9/14$. Indeed $|2/H|<3$, $|\pi nH|<7n$ and the exponential times the trigonometric factor is bounded by $14^{-n}$. There are at most $n$ divisors. The polynomials start with degree at most five and coefficients of magnitude at most one. A height derivative acts by $Q\mapsto zQ'-(l+z)Q$, increasing $l$ for the next derivative. With $l\le13$ and degrees at most seven, its absolute-coefficient bound costs at most $3(14+7n)<40n$ for $n>80$. A horizontal derivative costs at most $2\pi n$. There are at most three derivatives.
+
+\conttopic{Analytic certificates}{The 98 graph panels and their derivatives}
+For the finite sum at $\Re H-|\Im t|>0.64$, $|H|<2.5$, use $|2/H|<4$, $|\pi nH|<8n$, and $7^{-n}$ for the exponential factor including the sine or cosine. The derivative factor is at most $4(14+8n)\le88n$. This gives a bound
+\[
+ 10^{13}+8\cdot4^{11}\cdot6\cdot8^5\cdot88^3
+                  \sum_{n\ge1}n^9 7^{-n}<10^{28}
+\]
+for each quantity, with the first term covering zero modes by substitution. One can use $n^9\le9!\binom{n+8}{9}$ to sum the majorant.
+
+\lead{Real graph test}The table \file{phase_model.csv} gives 65 panels $[j/64,(j+1)/64]$ in height, $63\le j\le127$, and 33 dyadic panels covering $0\le t\le121/512$ in the inverse chart. Use $x=x_c+du$, $-1\le u\le1$, for the independent variable and $y=P(u)$ for the predicted dependent one. All coefficients are integers times $2^{-144}$ and the degree is at most 31. Use $D$ in the corresponding argument order. For $\epsilon=10^{-25}$, the program verifies
+\[
+ -D_y(x,P+\delta)\ge m>0,\quad |D(x,P)|<m\epsilon,\quad
+ |D_x(x,P+\delta)+D_y(x,P+\delta)P_x'|<10^{-18}m
+\]
+for all $|\delta|\le\epsilon$. Thus both a root and the indicated derivative accuracy follow. The real ranges lie in the uniqueness charts of \cite{partner}. Each sum keeps $N=80$ and powers of $u$ through degree 69. On $|u|\le12$ the complex domain for the finite sum is checked by coefficient norms. Add \eqref{e:fouriertail} and $10^{28}12^{-70}/(1-1/12)$ as constant interval errors before forming the full determinant polynomials.
+
+\lead{Complex extension}For derivatives up to order three use \file{phase_geometry.py}. Substitute $u=17z/16$. For $|z|\le11$ verify the finite-sum domain and for $|z|\le1$ with an additional dependent-variable perturbation of radius $T_0=1/256$ verify the Fourier-tail domain. Truncate as above in $z$, now adding $10^{28}11^{-70}/(1-1/11)$ to the Fourier tail to give error $e$ per basic quantity.
+
+Let $A_0$ bound all truncated coefficient norms plus $e$. The determinant is quartic of coefficient norm at most 18 and its first derivatives have norm at most 72 as polynomials of the basic quantities. Telescoping products gives errors $72A_0^3e$ and $288A_0^3e$. Bound $|D(x,P)|\le r$, $|D_y(x,P)|\ge m>0$ by the constant and remaining coefficients. On the perturbed domain use direct complex balls with the Fourier tail to bound the basic inputs by $B_0$. For $\delta=10^{-36}$ check
+\[
+ r+18 B_0^4(\delta/T_0)^2/(1-\delta/T_0)<m\delta .
+\]
+The left side bounds the constant and higher terms by Cauchy's estimate. Rouch\'e's theorem gives a unique simple root inside the perturbation circle, analytic in $z$. On the real panel it agrees with the earlier root. A circle of radius $1/16$ about any real $u\in[-1,1]$ stays within the extended disk. Thus the error in derivative $j$ in $x$ is at most $j!(16/d)^j\delta$. This extra step is necessary since small real errors in function values alone do not imply small curvature errors.
+
+\conttopic{Analytic certificates}{Integrals and boundary inequalities}\label{s:integrals}
+\lead{Area and length}The script \file{phase_measure.py} isolates $H_s$ by bisection of $H^2+g(H)^2-1$ on the first panel. It obtains $g_2$ from the right endpoint of the height chart. Use these values to clip the first and last integration panels. On each panel construct polynomial trial integrands and integrate them by their antiderivatives. For the area test, a trial $B$ satisfies a residual bound on $BH^2-P$ in the lower chart or $BP-1$ on the roof. For the arc length test take a strictly positive polynomial $W$ and bound
+\[
+ (W H)^2-1-(P_x')^2
+\]
+with the appropriate polynomial for height in each chart. Division by $H(WH+\sqrt{1+(P_x')^2})\ge0.9$ bounds the speed error. Add the errors of the graph and slope using $H>0.9$ and the unit Lipschitz constant of $\sqrt{1+z^2}$ on the real line. All residuals use sums of absolute coefficients on the normalized interval. The shorter arc for $\Delta$ uses the same formula with upper integration endpoint at $V_w$.
+
+\lead{Strict signs}For $b+d_0r^2-\sigma t$, $d_0=\pm1$, substitute the graph polynomial. The error is bounded by $(7+\sigma)\epsilon$ since $|P|<3$. Add this as a ball to the constant term. Positivity must hold on all panels, with possible excess coverage at both ends. A negative witness must be on the actual arc.
+
+For a subinterval of midpoint $u$ and radius $h$ let $M$ be the sum of absolute coefficients of the second derivative of the comparison polynomial $p$. One may certify positivity by
+\[
+ p(u)>h\bigl(|p'(u)|+hM/2\bigr).
+\]
+If $|p'(u)|>hM$ a test at the relevant endpoint suffices by monotonicity. Otherwise subdivide. The sorting order for the panels does not affect the proof.
+
+\lead{An extra local enclosure}Only panel 38, with zero-based indexing, needs additional accuracy. Its short segment $-400/4096\le u\le-399/4096$ is independently normalized to $[-1,1]$. Use 500-bit arithmetic, degree 25 for the graph, $N=130$, degree 37 for the finite Fourier expansion in the new parameter, and Cauchy radius 4096. The same real graph test gives error $10^{-68}$. Both complementary intervals still have to pass the ordinary test. At no stage is a near-zero comparison rounded to a sign.
+
+\lead{The scale of the small example}The quadratics in Figure 4 use horizontal distance from the respective trial minima in units of $10^{-23}$, residuals in units of $10^{-46}$ and leading coefficient about $3.21965$. They illustrate the local polynomial shapes. The width and time calculations use signed brackets and the exact hyperbolic distance. As a pointwise cross-check, at a trial height on the circle the smaller root
+\[
+ X=\frac{2(H^2+Q/P)}{Q+1/P+\sqrt{(Q+1/P)^2-4(H^2+Q/P)}}
+\]
+is inserted into the determinant directly. The numerator $B_2$ compares a circle and a boundary, and is not an energy difference.
+\topic{Reproducibility}{Source files and scope}\label{s:files}
+The mathematical source snapshot is
+\href{\webroot}{\texttt{SHIN09-git/lj-two-site-phase-diagram}}, revision \snap. The individual source links refer to this revision. The fixed-shape theorem is an input to the angular analysis. To verify its underlying classification as well, follow the C++ commands in \file{REPRODUCE.md}.
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Source & Calculation\\\midrule
+\file{phase_model.py} & Real graph tubes from the Fourier sums\\
+\file{phase_measure.py} & Area, length and flux constants\\
+\file{phase_geometry.py} & Complex disks, curvature and double visits\\
+\file{angle_rules.py} & All tail comparisons and the forbidden list\\
+\file{angle_periods.py} & Periodic examples and short window counts\\
+\file{angle_rare.py} & Direct measurements on the two cycles\\
+\file{angle_limsup.py} & Quantitative exclusions and least tails\\
+\file{angle_dimension.py} & Finite graph and integer tests\\
+\file{angle_bridges.py} & Short connectors and extremal insertions\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each script runs without arguments. Use Python 3.11 or 3.12 and python-flint 0.9.0. The table files are inputs subject to re-verification. A single command at the repository root runs all these checks and the additional scalar and path checks of the companion analysis:
+\begin{center}\small\ttfamily
+uv run --no-project --with python-flint==0.9.0 python -B verify\_points.py
+\end{center}
+Separate Windows and Linux runs of the 19 scripts on clean copies of \snap\ gave the same 200 output lines after the interpreter banner and newline normalization. The \href{\webroot/blob/e8b6349ed52bc0903984ea35bf409237cb2e515f/verification-2597cab.txt}{shared output} is archived separately. These runs used the same ball arithmetic library and different Python interpreters.
+
+\lead{Scope}The figures illustrate the geometry, and no evaluation on a finite grid is used to infer a crossing count. Logarithmic angular averages concern zero-temperature minima at prescribed shape. The exceptionally narrow intervals do not imply laboratory observability or a time scale for kinetic switching.
+
+\subsection*{Research disclosure}
+\authorship
+
+\newpage\markright{References}
+\section{Further context}
+The modular description concerns the \emph{period lattice} declared before minimizing the relative shift. If one replaces it by the full translation lattice after the minimization, the marked pair and the three labels at a half-period can be lost. Integer changes of basis of the declared lattice, on the other hand, transport the entire shift torus and preserve the energy at each scale. This is the reason a single reduced boundary suffices even in the limit of a very small original angle.
+
+The metric part of the argument and the digit part play different roles. Finite-area ergodicity determines the angular averages for almost every ratio. It cannot classify a specific exceptional irrational. For that, the key facts are the finite list of nearby components in a Farey triangle, strict two-tail comparisons and their finite termination for this boundary. The tradeoff between unbounded partial quotients and long intervals of avoidance is visible in the distinct dimensions in Theorem 4.
+
+The 87-digit obstruction and the small value in Theorem 3 depend on the computed location of the boundary. Neither constant is asserted for a different interaction, for fixed density, or for cells with more than two independently moving sites.
+
+\begin{thebibliography}{9}\small
+\setlength{\itemsep}{7pt}
+\bibitem{partner} SHIN09-git.
+\href{\webroot/blob/a36ea2a8cae9ea890ff40deee82e3edeb0e1a5bd/output/pdf/two-site-landscape.pdf}{A global phase diagram and energy barriers for planar two-site Lennard-Jones cells}.
+Companion research preprint, 2026. Theorem 1 and Appendices A and B.
+
+\bibitem{series} C. Series.
+\href{https://doi.org/10.1112/jlms/s2-31.1.69}{The modular surface and continued fractions}.
+Journal of the London Mathematical Society (2) \textbf{31} (1985), 69--80.
+
+\bibitem{hopf} C. McMullen.
+\href{https://people.math.harvard.edu/~ctm/papers/home/text/class/notes/ergodic/course.pdf}{Ergodic theory, geometry and dynamics}.
+Lecture notes, 24 December 2020. See Theorem 7.2 on ergodicity of the geodesic flow.
+
+\bibitem{haas} A. Haas.
+\href{https://arxiv.org/abs/1102.4838}{Excursion and return times of a geodesics to a subset of a hyperbolic Riemann surface}.
+arXiv:1102.4838, 2011.
+
+\bibitem{good} I. J. Good.
+\href{https://doi.org/10.1017/S030500410002171X}{The fractional dimensional theory of continued fractions}.
+Mathematical Proceedings of the Cambridge Philosophical Society \textbf{37} (1941), 199--228.
+
+\bibitem{pv} M. Pollicott and P. Vytnova.
+\href{https://arxiv.org/abs/2012.07083}{Hausdorff dimension estimates applied to Lagrange and Markov spectra, Zaremba theory, and limit sets of Fuchsian groups}.
+arXiv:2012.07083, version 3, 2022.
+
+\bibitem{mmpv} C. Matheus, C. G. Moreira, M. Pollicott and P. Vytnova.
+\href{https://arxiv.org/abs/2106.06572}{Hausdorff dimension of Gauss-Cantor sets and two applications to classical Lagrange and Markov spectra}.
+arXiv:2106.06572, version 2, 2022.
+\end{thebibliography}
+\end{document}
