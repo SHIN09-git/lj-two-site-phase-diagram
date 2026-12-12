@@ -14,6 +14,7 @@ SCRIPTS = (
     "phase_measure",
     "phase_geometry",
     "angle_rare",
+    "angle_limsup",
     "angle_rules",
     "angle_periods",
     "angle_dimension",
