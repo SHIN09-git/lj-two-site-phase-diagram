@@ -1,0 +1,200 @@
+
+Running height_points
+height bracket: [213840521416777063969/100000000000000000000, 213840521416777063970/100000000000000000000]
+vertical curvature numerators: [3.20705036472e-18 +/- 1.76e-30] [-1.05562907055e-18 +/- 2.42e-30]
+signed quadratic coefficient: [-1.4750407323401720 +/- 1.75e-17]
+shear endpoint at H=547/256, units 1e-13: (337234864386, 337234864387)
+transition at tau=1/100, units 1e-13: (21382576419795, 21382576419796)
+transition at tau=2/100, units 1e-13: (21378141034284, 21378141034285)
+transition at tau=3/100, units 1e-13: (21370720977817, 21370720977818)
+
+Running phase_points
+turn H 1.8523468637271  1.8523468637272
+turn tau 0.256495219767947038  0.256495219767947039
+unit circle tau 0.1308734784969292  0.1308734784969293
+unit circle H [0.9913990783867583 +/- 4.15e-17]
+tau=150/1000 H 1.125336129110  1.125336129111
+tau=150/1000 H 2.100429172312  2.100429172313
+tau=200/1000 H 1.418837519957  1.418837519958
+tau=200/1000 H 2.058744066181  2.058744066182
+tau=250/1000 H 1.738812179670  1.738812179671
+tau=250/1000 H 1.941198401856  1.941198401857
+tau=255/1000 H 1.801236904236  1.801236904237
+tau=255/1000 H 1.897792387714  1.897792387715
+
+Running phase_boundary
+317 brackets checked.
+
+Running phase_model
+checked 20
+checked 40
+checked 60
+checked 80
+98 panels checked at 1e-25 with slope errors below 1e-18.
+
+Running phase_measure
+H_s [0.9913990783867583390082 +/- 5.02e-23]
+t_s [0.13087347849692921815866 +/- 8.40e-24]
+g(2) [0.234422196383897959962327 +/- 5.35e-25]
+area [0.1015804215736023635484 +/- 4.23e-23]
+length [0.84909065525674640 +/- 5.18e-18]
+center frequency [0.1940043145775690570791 +/- 3.88e-23]
+split frequency [0.8059956854224309429209 +/- 3.88e-23]
+switches per unit time [1.03237044252314055 +/- 5.84e-18]
+switches per decade [2.37712079140144969 +/- 6.15e-18]
+
+Running phase_geometry
+98 complex extensions checked, largest Rouche ratio about 0.0032284894223046615
+neck [0.13087347849692921815866 +/- 8.40e-24]
+inflection H,t,V,k,dk/dV [1.16867849447831685295714 +/- 4.31e-24] [0.156783266895136637295338 +/- 2.78e-25] [0.16331659196048782596124 +/- 5.68e-24] [0.131177958069391348045849 +/- 7.39e-25] [0.00303670313043774611572 +/- 3.37e-24]
+widest H,t,V,k,dk/dV [1.29775005651619520815785 +/- 5.48e-24] [0.178428089897541332718405 +/- 4.06e-25] [0.26362074968047046828944 +/- 3.29e-24] [0.131390743074697107440151 +/- 6.73e-25] [+/- 9.94e-25]
+four contacts at V = +/- [0.11370128211973213331431 +/- 3.35e-24] [0.34311652466278519321294 +/- 4.01e-24]
+duration of each visit [0.2458099041268288381830 +/- 2.44e-23]
+separating interval [0.2303940812316782006013 +/- 4.82e-23]
+arc [0.272475457117408230 +/- 5.62e-19] chord [0.27247482044281601566207 +/- 5.98e-24]
+excess [6.36674592214e-7 +/- 4.58e-19]
+visited per unit [0.51618483420983061 +/- 2.79e-18]
+doubles per unit [3.87051739669e-7 +/- 3.85e-19]
+doubles per visit [7.49831676596e-7 +/- 7.18e-19]
+
+Running angle_rare
+period [632.57683898118633302687931 +/- 2.50e-24]
+zoom 38 -400
+index 20 minimum residual [1.0169130166754344097279e-43 +/- 2.45e-66]
+index 64 minimum residual [9.68892719440845445549e-46 +/- 4.74e-67]
+index 108 minimum residual [5.6808969553187546622174e-44 +/- 5.84e-67]
+528 full edge tests []
+period [632.57683898118633302687931 +/- 2.50e-24]
+index 20 minimum residual [5.8381075098106418088548e-44 +/- 2.79e-67]
+direct D at witness [2.8511841003039101516e-39 +/- 3.37e-59]
+index 64 minimum residual [-6.68258758332489539205e-46 +/- 3.22e-67]
+H1 [1.58517511101181606197436429117386779579159 +/- 5.34e-42]
+H2 [1.58517511101181606197439310480006344209790 +/- 6.53e-42]
+height width [2.881362619564630632e-23 +/- 3.88e-42]
+time [1.841485506462165707e-23 +/- 5.16e-42]
+time share [2.911085883934700789e-26 +/- 5.52e-45]
+switches per unit [0.00316167124174377593647664 +/- 4.15e-27]
+index 108 minimum residual [1.0175634760039790449117e-43 +/- 2.38e-66]
+528 full edge tests [64]
+difference in periods [1.9703055326513465599448e-91 +/- 2.31e-114]
+
+Running angle_limsup
+short patterns, unbounded letters and local derivative checked
+minimal tails and all splice windows checked [(88, 44)]
+zoom 38 -400
+all other words 7731 Counter({('third', -1): 5406, ('third', 38): 1157, ('edge', 86): 752, ('third', 26): 160, ('edge', 85): 60, ('third', 45): 41, ('third', 46): 40, ('third', 43): 34, ('third', 44): 19, ('third', 42): 15, ('third', 41): 14, ('third', 39): 12, ('third', 36): 9, ('third', 34): 7, ('third', 31): 5})
+direct D at witness [2.8310170394534848909e-39 +/- 1.07e-59]
+minimum limiting passage [1.834961330466044951e-23 +/- 1.90e-42]
+limiting residual [-6.63532015137729004440e-46 +/- 6.95e-67] H width [2.871154275935144992e-23 +/- 5.73e-42]
+
+Running angle_rules
+2 276 {'edge': 2, 'third': 190, 'pass': 79, 'extend': 5, 'excluded': 0}
+4 766 {'edge': 292, 'third': 88, 'pass': 380, 'extend': 6, 'excluded': 0}
+6 628 {'edge': 18, 'third': 511, 'pass': 92, 'extend': 7, 'excluded': 0}
+8 1083 {'edge': 157, 'third': 401, 'pass': 367, 'extend': 14, 'excluded': 144}
+10 1870 {'edge': 79, 'third': 825, 'pass': 389, 'extend': 10, 'excluded': 567}
+12 1358 {'edge': 28, 'third': 823, 'pass': 320, 'extend': 5, 'excluded': 182}
+14 881 {'edge': 34, 'third': 578, 'pass': 263, 'extend': 6, 'excluded': 0}
+16 785 {'edge': 85, 'third': 424, 'pass': 272, 'extend': 4, 'excluded': 0}
+18 1074 {'edge': 3, 'third': 721, 'pass': 343, 'extend': 7, 'excluded': 0}
+20 1101 {'edge': 43, 'third': 341, 'pass': 715, 'extend': 2, 'excluded': 0}
+22 223 {'edge': 71, 'third': 22, 'pass': 129, 'extend': 1, 'excluded': 0}
+zoom 38 -400
+24 238 {'edge': 0, 'third': 142, 'pass': 94, 'extend': 2, 'excluded': 0}
+26 250 {'edge': 0, 'third': 117, 'pass': 129, 'extend': 4, 'excluded': 0}
+28 407 {'edge': 0, 'third': 226, 'pass': 177, 'extend': 4, 'excluded': 0}
+30 783 {'edge': 0, 'third': 251, 'pass': 527, 'extend': 5, 'excluded': 0}
+32 163 {'edge': 0, 'third': 38, 'pass': 102, 'extend': 2, 'excluded': 21}
+34 362 {'edge': 0, 'third': 234, 'pass': 73, 'extend': 4, 'excluded': 51}
+36 286 {'edge': 0, 'third': 191, 'pass': 94, 'extend': 1, 'excluded': 0}
+38 120 {'edge': 0, 'third': 78, 'pass': 40, 'extend': 2, 'excluded': 0}
+40 316 {'edge': 0, 'third': 63, 'pass': 250, 'extend': 3, 'excluded': 0}
+42 159 {'edge': 0, 'third': 56, 'pass': 100, 'extend': 3, 'excluded': 0}
+44 680 {'edge': 0, 'third': 600, 'pass': 80, 'extend': 0, 'excluded': 0}
+resolved 12844 Counter({'third': 6920, 'pass': 5015, 'edge': 812, 'extend': 97}) stored 7732
+
+Running angle_periods
+All mixtures of digits 6 to 13 pass when separated by ones.
+The two 132-letter periods agree on every cyclic count through length 43.
+Their full 264-digit periods agree on every cyclic count through length 86.
+First obstruction in the returning period: ('third', (13, 6, 17, 8, 9, 8, 8, 16, 7, 7, 10, 8, 13, 13, 5, 8, 5, 8, 11, 9, 7, 8, 18, 7, 8, 12, 7, 6, 19, 6, 8, 17, 6, 12, 10, 8, 14, 5, 8, 11, 14, 9, 12, 6))
+
+Running angle_dimension
+5960 49914 5960
+lower 0.48590434670101124361143460 margin 3.153522427448553e-30
+upper 0.48590434670101124361143461 margin 7.491108228580977e-30
+
+Running angle_bridges
+reachable states 22637 with infinite extension 21707
+can reach an all-six continuation in 0,1,... steps [18184, 20010, 20907, 21384, 21707]
+four-step bound and 44-letter buffer verified. Splice [(132, 44)]
+
+Running gap_points
+triangle [-3.3821234786110663019764 +/- 2.35e-23]
+square [-2.6704427859508541598054 +/- 1.18e-23]
+square coefficient [1.3280142518868613441383 +/- 1.39e-23]
+minimizing height 1.8163212963774616498  1.8163212963774616499
+limiting shear [0.25572724231624914569 +/- 3.54e-21]
+limiting energy [-3.14938859415774105 +/- 4.07e-18]
+separation [0.23273488445332525 +/- 6.04e-18]
+
+Running shape_limits
+isolated spacing 0.871820261351437028810101  0.871820261351437028810102
+double-row energy [-2.1162765494484273634 +/- 2.01e-20]
+triangle [-3.3821234786110663020 +/- 2.37e-20]
+optimal coefficient [1.2658469291626389386 +/- 3.69e-21]
+xx [17.502576043353026844 +/- 2.02e-19]
+yy [28.951474451319280391 +/- 3.82e-19]
+
+Running stacking_limits
+d_inf [0.87182026135143702881 +/- 1.03e-22]
+E_inf [-2.1162765494484273634 +/- 2.01e-20]
+E5 [5.0993115852756439635 +/- 3.75e-20]
+E7 [28.267618473004998083 +/- 8.83e-20]
+E9 [99.634623869258217155 +/- 3.96e-19]
+E10 [5.9026207659086642259 +/- 3.95e-20]
+d5 [0.44221865609589805925 +/- 5.11e-21]
+d7 [4.6912667054101884220 +/- 9.16e-21]
+B0 [7679.2083684136287885 +/- 2.24e-18]
+B1 [23919.771221618590753 +/- 3.09e-16]
+P0 [2779.8652711985020251 +/- 6.19e-18]
+P1 [8598.1703889816240083 +/- 5.34e-18]
+D0 [2346.5144372744222093 +/- 4.50e-17]
+
+Running stacking_points
+half 2.148470837974232726  2.148470837974232727
+crossing 2.154861160712788365  2.154861160712788366
+energy [-2.6292017022895 +/- 4.69e-14] [-2.6292017022895 +/- 4.67e-14]
+d [1.0083851114667 +/- 1.45e-14] [0.97876605974594 +/- 3.81e-16]
+a [0.94371101014458 +/- 1.62e-15] [0.94884175719845 +/- 4.00e-16]
+df/dH [2.3673579395708 +/- 4.98e-14] [2.0253084502617 +/- 3.13e-14]
+d2f/dt2 [0.073670515763836 +/- 7.68e-16] [0.027509006405167 +/- 1.32e-16]
+slope jump [-0.34204948930908 +/- 3.42e-15]
+aligned 2.160677638318295494  2.160677638318295495
+
+Running shape_points
+saddle H 1.870005723490881785  1.870005723490881786
+triangle [-3.3821234786110663 +/- 1.98e-18]
+f(0,547/256) [-2.6748140491109173 +/- 1.76e-18]
+square [-2.6704427859508542 +/- 4.02e-17]
+honeycomb [-1.8161539775555315 +/- 6.34e-18]
+saddle energy [-3.016317328926759 +/- 3.82e-16]
+saddle minus triangle [0.365806149684307 +/- 1.03e-16]
+saddle P 0.50000000000000000
+saddle d [0.87724213659464567 +/- 4.68e-18]
+saddle u [0.26544399688867500 +/- 4.30e-18]
+saddle v [0.46911200622265001 +/- 2.70e-18]
+saddle scale [0.98297342217855750 +/- 8.86e-18]
+saddle f_tt [-3.71384922022912 +/- 4.61e-15]
+square minus triangle [0.71168069266021214 +/- 2.18e-18]
+barrier saving [0.345874542975905 +/- 2.22e-16]
+percent [48.5996805228832 +/- 4.62e-14]
+
+Running test_marked_paths
+path cases 15
+integer endpoint cases 2772 [2, 64, 2706]
+
+Running test_levels
+checked 7 marked pairs, 4 boundary cases, 8 independent energies, 35 reductions
+
+All selected scalar checks and calculator tests completed.

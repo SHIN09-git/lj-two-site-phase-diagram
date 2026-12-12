@@ -9,6 +9,14 @@ uv run --no-project --with python-flint python -B verify_points.py
 
 第一条只需要 Python 3、C++17 和标准库。Windows 请在 Visual Studio 的 x64 开发者命令提示符运行。Linux 默认使用 `c++`，也可用 `--cxx g++`。核对时请用全新编译，避免 `--reuse` 使用已有的二进制文件。第二条如已安装 python-flint，可直接执行 `python -B verify_points.py`。项目根目录的图片与 `barrier_paths.csv` 不参与证明。
 
+## 补充小角定理的 19 项复算
+
+从 [2597cab](https://github.com/SHIN09-git/lj-two-site-phase-diagram/tree/2597cab9a42a81b3b3d13bca5bc589d63c6b83ef) 再次用 `git archive --format=tar` 生成归档，SHA-256 为 `b365b59bee627c5bdbfe3c79cb10a876a1ae25dc109ddf100a1219867c92c571`，分别解压到两个空目录。在同一台 x86-64 机器的 Windows（Python 3.11.15）和 Ubuntu 24.04 / WSL（Python 3.12.3）中分别执行 `python -B verify_points.py`，均使用 python-flint 0.9.0。两个进程成功退出。
+
+两套环境各产生 201 行。移除首行 Python 和 python-flint 版本，将换行统一为 LF，保留第一行空行与最后一个换行，其余 200 行相同。[共同输出](verification-2597cab.txt)的 SHA-256 为 `5df4c13cb8b4c1f4ec01e122f0a6dbad4addb0a927972a44be5adb27bd301206`。这次包括相界复延伸和曲率、两个循环的直接交点计算、反复转变最小上极限以及无违规片段的连接检查。两个环境使用相同的数学方法与同一版本的球算术接口。
+
+经 `git diff` 检查，该提交的 C++ 源码和头文件、`verify_phase.py` 及下节所列 19 份输入输出文件与 a8167f6 相同。C++ 复算记录仍对应下节的提交。这里单独复算了 Python 新增部分及其余入选脚本。
+
 ## 加入小角极限后的整套复算
 
 重新对 [a8167f6](https://github.com/SHIN09-git/lj-two-site-phase-diagram/tree/a8167f6a1305a0e8e6ab2cf7ad488482929d5df8) 执行 `git archive --format=tar`，解包到两个空目录。该次 TAR 的 SHA-256 为 `83234d7a26c1fea170ff0d216bdf63469ae8e03289abfcb6ea67ce2746aec24e`。在同一台 x86-64 机器上，Windows 用 MSVC 19.44、Python 3.12.10、5 个并行任务，Ubuntu 24.04（WSL）用 GCC 13.3、Python 3.12.3、4 个并行任务。均重新编译，未传 `--reuse`。
