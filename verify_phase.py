@@ -25,6 +25,7 @@ SOURCES = (
     "shape_axes",
     "barrier",
     "critical",
+    "cycles",
 )
 
 

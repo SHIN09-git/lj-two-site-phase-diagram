@@ -1,0 +1,9 @@
+region,energy,curvature
+side_axis,0,2
+side,21,0
+corner,298,0
+band,155,0
+origin,0,8
+outer_x,266,0
+outer_z_plus,36,0
+outer_z_minus,36,0

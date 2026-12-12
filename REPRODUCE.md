@@ -45,6 +45,10 @@ uv run --no-project --with python-flint python -B verify_points.py
 
 [完整驻点分类](CRITICAL.md)的 [critical.cpp](critical.cpp) 另在上述两个环境复算。Windows 将任务拆成 144 组，Linux 运行 18 组、每组连续验证 8 个分区。两份 [critical.csv](critical.csv) 逐字节相同，SHA-256 为 `316839507500d4997fb9f244c2870aa7b2f112bdf55e6fafba48bdb0ebf917c1`。加入这个程序后，默认运行 14 个 C++ 程序，共 1,036 次调用。
 
+## 闭路收缩
+
+为[两类闭路](CYCLES.md)提取共用的 [force_blocks.hpp](force_blocks.hpp) 后，在两个环境重新编译 [critical.cpp](critical.cpp) 和 [cycles.cpp](cycles.cpp)。驻点覆盖表不变，[闭路覆盖表](cycles.csv) 的 SHA-256 均为 `c5dc4b1edd5d5c7445b3684a2db5e41618ce124ede58bb3ff59d95e0c63c6212`。这一步后默认执行 15 个 C++ 程序，共 1,037 次调用。
+
 ## 怎样理解这些检查
 
 - C++ 程序需要 IEEE 754 binary64，最近舍入，保留次正规数，不允许快速数学优化或浮点收缩。基本运算逐次向外扩展。每个分区都必须独立通过，程序遇到无法判定的盒子会报错退出。
