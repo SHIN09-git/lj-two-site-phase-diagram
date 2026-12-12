@@ -171,8 +171,10 @@ class Panel(NamedTuple):
     slope_error: arb
 
 
-def panel(upper, left, right, y):
-    N, K, C, digits = NMAX, KMAX, 12, DIGITS
+def panel(upper, left, right, y, options=None):
+    N, K, C, digits = options or (NMAX, KMAX, 12, DIGITS)
+    if N < 36 or C <= 1 or K <= y.degree():
+        raise ArithmeticError("tail conditions")
     mid, step = (left + right) / 2, (right - left) / 2
     if not step > 0:
         raise ArithmeticError("endpoints")
