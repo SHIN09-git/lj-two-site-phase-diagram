@@ -41,6 +41,10 @@ uv run --no-project --with python-flint python -B verify_points.py
 
 对 11 个 CSV，新版 [verify_phase.py](verify_phase.py) 额外核对表头、参数分区标识、重复行与完成计数。把两组实际输出传给新检查器都通过。对每张表各试删行、增行及用下一分区覆盖第一分区，66 个有误的副本均被拒绝。将来若新增证书，以脚本的 `SOURCES` 为准。以上统计只对应列出的提交与程序。
 
+## 新增的四变量分类
+
+[完整驻点分类](CRITICAL.md)的 [critical.cpp](critical.cpp) 另在上述两个环境复算。Windows 将任务拆成 144 组，Linux 运行 18 组、每组连续验证 8 个分区。两份 [critical.csv](critical.csv) 逐字节相同，SHA-256 为 `316839507500d4997fb9f244c2870aa7b2f112bdf55e6fafba48bdb0ebf917c1`。加入这个程序后，默认运行 14 个 C++ 程序，共 1,036 次调用。
+
 ## 怎样理解这些检查
 
 - C++ 程序需要 IEEE 754 binary64，最近舍入，保留次正规数，不允许快速数学优化或浮点收缩。基本运算逐次向外扩展。每个分区都必须独立通过，程序遇到无法判定的盒子会报错退出。

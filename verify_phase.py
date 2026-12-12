@@ -24,6 +24,7 @@ SOURCES = (
     "wells",
     "shape_axes",
     "barrier",
+    "critical",
 )
 
 
@@ -74,9 +75,13 @@ def check_one(name, args):
         raise RuntimeError("missing high-cell coverage")
     if name == "height_center" and (len(lines) != 9 or "tau=0.0625 " not in lines[-1]):
         raise RuntimeError("incomplete high-cell center check")
-    if name in ("phase_exterior", "phase_radial", "stacking_low", "wells") and (
-        len(lines) != 2 or lines[1].split(",")[:2] != [str(args[0]), str(args[2])]
-    ):
+    if name in (
+        "phase_exterior",
+        "phase_radial",
+        "stacking_low",
+        "wells",
+        "critical",
+    ) and (len(lines) != 2 or lines[1].split(",")[:2] != [str(args[0]), str(args[2])]):
         raise RuntimeError(f"invalid result for {name} {args}")
     if name == "stacking" and (
         len(lines) != 2 or lines[1].split(",")[0] != str(args[0])
@@ -93,6 +98,7 @@ def work(name):
         "phase_radial": (21, 5),
         "stacking_low": (28, 8),
         "wells": (50, 8),
+        "critical": (18, 8),
     }.get(name)
     if shape:
         return [(j, j + 1, i, i + 1) for j in range(shape[0]) for i in range(shape[1])]
@@ -113,6 +119,7 @@ def validate(name, output, saved):
         "stacking": 5,
         "stacking_low": 2,
         "wells": 2,
+        "critical": 2,
     }.get(name, 1)
     rows = list(csv.reader(output))
     ref = list(csv.reader(saved))
