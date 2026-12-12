@@ -27,6 +27,7 @@ SOURCES = (
     "critical",
     "cycles",
     "sections",
+    "distance",
 )
 
 
@@ -85,7 +86,7 @@ def check_one(name, args):
         "critical",
     ) and (len(lines) != 2 or lines[1].split(",")[:2] != [str(args[0]), str(args[2])]):
         raise RuntimeError(f"invalid result for {name} {args}")
-    if name in ("stacking", "sections") and (
+    if name in ("stacking", "sections", "distance") and (
         len(lines) != 2 or lines[1].split(",")[0] != str(args[0])
     ):
         raise RuntimeError(f"incomplete {name} check {args}")
@@ -93,8 +94,9 @@ def check_one(name, args):
 
 
 def work(name):
-    if name in ("stacking", "sections"):
-        return [(j, j + 1) for j in range(11 if name == "stacking" else 22)]
+    n = {"stacking": 11, "sections": 22, "distance": 8}.get(name)
+    if n:
+        return [(j, j + 1) for j in range(n)]
     shape = {
         "phase_exterior": (18, 8),
         "phase_radial": (21, 5),
