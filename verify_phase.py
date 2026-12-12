@@ -20,6 +20,7 @@ SOURCES = (
     "gap_curve",
     "inverse",
     "stacking",
+    "stacking_low",
 )
 
 
@@ -70,7 +71,7 @@ def check_one(name, args):
         raise RuntimeError("missing high-cell coverage")
     if name == "height_center" and (len(lines) != 9 or "tau=0.0625 " not in lines[-1]):
         raise RuntimeError("incomplete high-cell center check")
-    if name in ("phase_exterior", "phase_radial") and (
+    if name in ("phase_exterior", "phase_radial", "stacking_low") and (
         len(lines) != 2 or lines[1].split(",")[:2] != [str(args[0]), str(args[2])]
     ):
         raise RuntimeError(f"invalid result for {name} {args}")
@@ -84,7 +85,11 @@ def check_one(name, args):
 def work(name):
     if name == "stacking":
         return [(j, j + 1) for j in range(11)]
-    shape = {"phase_exterior": (18, 8), "phase_radial": (21, 5)}.get(name)
+    shape = {
+        "phase_exterior": (18, 8),
+        "phase_radial": (21, 5),
+        "stacking_low": (28, 8),
+    }.get(name)
     if shape:
         return [(j, j + 1, i, i + 1) for j in range(shape[0]) for i in range(shape[1])]
     return [()]
@@ -128,7 +133,11 @@ def main():
         all_lines = results[name][parts[0]][:1]
         for part in parts:
             all_lines.extend(results[name][part][1:])
-        if name.startswith(("phase_", "gap_")) or name in ("inverse", "stacking"):
+        if name.startswith(("phase_", "gap_")) or name in (
+            "inverse",
+            "stacking",
+            "stacking_low",
+        ):
             saved = (ROOT / (name + ".csv")).read_text(encoding="ascii").splitlines()
             records = list(csv.reader(all_lines))
             if len(records) != len(saved) or any(
