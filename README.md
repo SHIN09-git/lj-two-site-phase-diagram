@@ -14,7 +14,7 @@ $$
 
 ## 完整相图
 
-**[全局分类、证明和复算](PHASE-DIAGRAM.md)** · [绘图截面的区间数据](phase_boundary.csv) · [并行复算脚本](verify_phase.py) · [English figure](PHASE-DIAGRAM-en.png)
+**[全局分类、证明和复算](PHASE-DIAGRAM.md)** · [跨编译器复核与一键复算](REPRODUCE.md) · [绘图截面的区间数据](phase_boundary.csv) · [并行复算脚本](verify_phase.py) · [English figure](PHASE-DIAGRAM-en.png)
 
 任选最短晶格向量作为第一基向量，将基约化为 $0\le t\le1/2,\ H^2+t^2\ge1$。在这个区域内，只有两种结果。深色曲线及左侧只有胞心全局最优，其余区域恰有两个反演等价的最低点。远处的竞争错位不会先于胞心分岔改变全局最低点。
 

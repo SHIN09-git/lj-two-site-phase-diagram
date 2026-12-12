@@ -99,6 +99,38 @@ def work(name):
     return [()]
 
 
+def validate(name, output, saved):
+    """Check input identifiers independently of subdivision counts."""
+    if name == "height_center":
+        return  # The last shear and length were checked in check_one.
+    if name == "height_global" and not saved:
+        raise RuntimeError("missing high-cell comparison data")
+    keys = {
+        "phase_curve": 2,
+        "phase_exterior": 2,
+        "phase_radial": 2,
+        "gap_curve": 3,
+        "stacking": 5,
+        "stacking_low": 2,
+        "wells": 2,
+    }.get(name, 1)
+    rows = list(csv.reader(output))
+    ref = list(csv.reader(saved))
+    if len(rows) < 2 or len(rows) != len(ref) or rows[0] != ref[0]:
+        raise RuntimeError("wrong header or row count in " + name)
+    if any(len(r) != len(rows[0]) for r in rows):
+        raise RuntimeError("malformed rows in " + name)
+    ids = [tuple(r[:keys]) for r in rows[1:]]
+    if len(set(ids)) != len(ids) or ids != [tuple(r[:keys]) for r in ref[1:]]:
+        raise RuntimeError("missing or duplicated parameter boxes in " + name)
+    for row in rows[1:]:
+        counts = row[keys:11] if name == "stacking" else row[keys:]
+        if not all(c.isascii() and c.isdigit() for c in counts) or not any(
+            map(int, counts)
+        ):
+            raise RuntimeError("missing completion counts in " + name)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--jobs", type=int, default=min(6, os.cpu_count() or 1))
@@ -137,29 +169,15 @@ def main():
         all_lines = results[name][parts[0]][:1]
         for part in parts:
             all_lines.extend(results[name][part][1:])
-        if name.startswith(("phase_", "gap_")) or name in (
-            "inverse",
-            "stacking",
-            "stacking_low",
-            "wells",
-            "shape_axes",
-            "barrier",
-        ):
-            saved = (ROOT / (name + ".csv")).read_text(encoding="ascii").splitlines()
-            records = list(csv.reader(all_lines))
-            if len(records) != len(saved) or any(
-                len(z) != len(records[0]) for z in records
-            ):
-                raise RuntimeError("missing or malformed rows in " + name)
-            print(
-                name,
-                "same subdivision counts"
-                if saved == all_lines
-                else "different subdivision counts; inspect build/ (all subchecks completed)",
-            )
-            suffix = ".csv"
-        else:
-            suffix = ".txt"
+        suffix = ".txt" if name.startswith("height_") else ".csv"
+        saved = (ROOT / (name + suffix)).read_text(encoding="ascii").splitlines()
+        validate(name, all_lines, saved)
+        print(
+            name,
+            "same subdivision counts"
+            if saved == all_lines
+            else "different output; inspect build/ (all subchecks completed)",
+        )
         (BUILD / (name + suffix)).write_bytes(
             ("\n".join(all_lines) + "\n").encode("ascii")
         )

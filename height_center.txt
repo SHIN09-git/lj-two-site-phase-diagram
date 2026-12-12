@@ -1,0 +1,9 @@
+signed quadratic coefficient -1.475044472733329 -1.475036350723924
+through tau=0.0078125 slabs=104 radial boxes=3946
+through tau=0.015625 slabs=202 radial boxes=7850
+through tau=0.0234375 slabs=296 radial boxes=11842
+through tau=0.03125 slabs=388 radial boxes=16028
+through tau=0.0390625 slabs=472 radial boxes=20279
+through tau=0.046875 slabs=558 radial boxes=24678
+through tau=0.0546875 slabs=655 radial boxes=29943
+through tau=0.0625 slabs=762 radial boxes=36227
