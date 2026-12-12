@@ -9,7 +9,15 @@ uv run --no-project --with python-flint python -B verify_points.py
 
 第一条只需要 Python 3、C++17 和标准库。Windows 请在 Visual Studio 的 x64 开发者命令提示符运行。Linux 默认使用 `c++`，也可用 `--cxx g++`。核对时请用全新编译，避免 `--reuse` 使用已有的二进制文件。第二条如已安装 python-flint，可直接执行 `python -B verify_points.py`。项目根目录的图片与 `barrier_paths.csv` 不参与证明。
 
-## 2026-12-12 的复算
+## 加入小角极限后的整套复算
+
+重新对 [a8167f6](https://github.com/SHIN09-git/lj-two-site-phase-diagram/tree/a8167f6a1305a0e8e6ab2cf7ad488482929d5df8) 执行 `git archive --format=tar`，解包到两个空目录。该次 TAR 的 SHA-256 为 `83234d7a26c1fea170ff0d216bdf63469ae8e03289abfcb6ea67ce2746aec24e`。在同一台 x86-64 机器上，Windows 用 MSVC 19.44、Python 3.12.10、5 个并行任务，Ubuntu 24.04（WSL）用 GCC 13.3、Python 3.12.3、4 个并行任务。均重新编译，未传 `--reuse`。
+
+两边独立跑完当前的 **17 个 C++ 程序，各 1,067 次调用**。比较每个程序在两个平台生成的输出及各自解包副本中保存的文件，17 组各自逐字节相同。[完整 SHA-256 表](verification-a8167f6.csv)给出每份文件的哈希、C++ 调用次数及名称。末两行是两个 Python 输入表，调用次数栏记 0，哈希取自归档文件。
+
+Windows 解包目录中又以 Python 3.11.15、python-flint 0.9.0 跑完 `verify_points.py` 现有的 15 个脚本。这包括验证 98 段相界的函数值及斜率误差、复算面积和长度、推导 7,732 条禁用片段与保存表比对、核对 86 位反例，以及逐状态检查维数界。还在同一目录中以 Python 3.12.10、SymPy 1.14.0 单独运行 `python -B test_loop_words.py`，其中 10 项测试通过。两平台复算针对 C++ 证书，Python 部分只在 Windows 上执行。
+
+## 2026-12-12 的首轮复算
 
 首轮检查以 [11c971f 的源代码](https://github.com/SHIN09-git/lj-two-site-phase-diagram/tree/11c971f3b9726535d14cd0070c99763d6091ebcf) 为准。由同一份 `git archive` 分别解压到空目录。在同一台 x86-64 机器上使用以下环境。
 
