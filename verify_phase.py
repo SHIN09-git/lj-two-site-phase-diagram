@@ -19,6 +19,7 @@ SOURCES = (
     "gap_global",
     "gap_curve",
     "inverse",
+    "stacking",
 )
 
 
@@ -73,10 +74,16 @@ def check_one(name, args):
         len(lines) != 2 or lines[1].split(",")[:2] != [str(args[0]), str(args[2])]
     ):
         raise RuntimeError(f"invalid result for {name} {args}")
+    if name == "stacking" and (
+        len(lines) != 2 or lines[1].split(",")[0] != str(args[0])
+    ):
+        raise RuntimeError(f"incomplete stacking check {args}")
     return lines
 
 
 def work(name):
+    if name == "stacking":
+        return [(j, j + 1) for j in range(11)]
     shape = {"phase_exterior": (18, 8), "phase_radial": (21, 5)}.get(name)
     if shape:
         return [(j, j + 1, i, i + 1) for j in range(shape[0]) for i in range(shape[1])]
@@ -121,7 +128,7 @@ def main():
         all_lines = results[name][parts[0]][:1]
         for part in parts:
             all_lines.extend(results[name][part][1:])
-        if name.startswith(("phase_", "gap_")) or name == "inverse":
+        if name.startswith(("phase_", "gap_")) or name in ("inverse", "stacking"):
             saved = (ROOT / (name + ".csv")).read_text(encoding="ascii").splitlines()
             records = list(csv.reader(all_lines))
             if len(records) != len(saved) or any(
