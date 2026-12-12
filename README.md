@@ -38,6 +38,8 @@ $$
 
 [两条路径的连续坐标与能量](barrier_paths.csv) · [English figure](BARRIER-en.png)
 
+[任意标记端点与绕行类别](MARKED-PATHS.md)把能垒推广到任意保取向的整数换基和原子跨胞记录。除常值路径可达到的零能垒外，仍只有上述两个关口。[路径计算器](marked_paths.py)可给出最低能垒、拼接动作和坐标样本。
+
 ## 允许排间水平错开自行调整
 
 [全高度分类表与低处证明](STACKING-LOW.md) · [剪切跳变的证明](STACKING.md) · [独立核定三个临界高度](STACKING-POINTS.md) · [覆盖统计](stacking.csv)
