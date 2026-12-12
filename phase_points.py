@@ -22,7 +22,7 @@ def constants(p, prec):
     )
 
 
-def central(h, t, p, cutoff=52):
+def central(h, t, p, cutoff=52, *, shear=False):
     if not (arb("0.858") < h < arb("2.20") and cutoff >= 36):
         raise ValueError("outside the certified Fourier range")
     s, y = 2 * p - 1, h / 2
@@ -31,6 +31,7 @@ def central(h, t, p, cutoff=52):
     yy = curv * y ** (-s - 2)
     a = [row0 + dc, arb(0), arb(0), yy]
     b = [-s * dc / h, arb(0), arb(0), -(s + 2) * yy / h]
+    dt = [arb(0) for _ in a]
     pi = arb.pi()
     # Terms with the same n=j*k share their exponential and trig factors.
     for n in range(1, cutoff + 1):
@@ -53,13 +54,19 @@ def central(h, t, p, cutoff=52):
         for i, signal in enumerate((-q * q * cs, -q * sn, cs)):
             a[i + 1] += odd_rows * signal * v[i]
             b[i + 1] += odd_rows * signal * v[i + 1] / 2
+        if shear:
+            omega = pi * n
+            dt[0] -= omega * all_rows * sn * v[0]
+            for i, signal_t in enumerate((q * q * sn, -q * cs, -sn)):
+                dt[i + 1] += omega * odd_rows * signal_t * v[i]
     # y>0.429, z<7n, exp(-z)<14^(-n); at most n factorizations.
     # Up to three derivative factors, each bounded by 40n.
     n = cutoff + 1
     first = arb(4 * 2 * 3**11 * 6 * 7**5 * 40**3 * n**9) / 14**n
     ratio = (arb(n + 1) / n) ** 9 / 14
     err = arb(0, first / (1 - ratio))
-    return [x + err for x in a], [x + err for x in b]
+    primary = [x + err for x in a], [x + err for x in b]
+    return (*primary, [x + err for x in dt]) if shear else primary
 
 
 def test(h, t):
