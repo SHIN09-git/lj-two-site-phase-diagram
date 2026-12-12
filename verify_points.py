@@ -18,6 +18,7 @@ SCRIPTS = (
     "angle_rules",
     "angle_periods",
     "angle_dimension",
+    "angle_bridges",
     "gap_points",
     "shape_limits",
     "stacking_limits",
