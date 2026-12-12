@@ -12,6 +12,7 @@ SCRIPTS = (
     "phase_boundary",
     "phase_model",
     "phase_measure",
+    "phase_geometry",
     "angle_rules",
     "angle_periods",
     "angle_dimension",
