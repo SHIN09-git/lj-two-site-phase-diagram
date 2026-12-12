@@ -1,46 +1,9 @@
 // Shape coercivity of the centered branch and uniqueness of the minimum
 // along D=0. All shape derivatives are taken with the center moving.
-#include "phase_series.hpp"
+#include "energy_jet.hpp"
 #include <memory>
-using namespace phase;
-using Sheet = Atlas<4>;
+using namespace energies;
 namespace {
-struct Shape {
-    I v, t, h, tt, th, hh;
-    I first(I r) const { return r * t + h; }
-    I second(I r) const { return squared(r) * tt + I(2) * r * th + hh; }
-};
-Shape jet(const Sheet::Local &s, int z, int d = 0, int i = 0) {
-    return {s.coeff(z, d, i),       s.coeff(z, d, i, 1, 0), s.coeff(z, d, i, 0, 1),
-            s.coeff(z, d, i, 2, 0), s.coeff(z, d, i, 1, 1), s.coeff(z, d, i, 0, 2)};
-}
-Shape operator-(Shape a, Shape b) {
-    return {a.v - b.v, a.t - b.t, a.h - b.h, a.tt - b.tt, a.th - b.th, a.hh - b.hh};
-}
-Shape operator*(Shape a, Shape b) {
-    return {a.v * b.v,
-            a.t * b.v + a.v * b.t,
-            a.h * b.v + a.v * b.h,
-            a.tt * b.v + I(2) * a.t * b.t + a.v * b.tt,
-            a.th * b.v + a.t * b.h + a.h * b.t + a.v * b.th,
-            a.hh * b.v + I(2) * a.h * b.h + a.v * b.hh};
-}
-Shape operator*(I a, Shape b) { return {a * b.v, a * b.t, a * b.h, a * b.tt, a * b.th, a * b.hh}; }
-
-Shape per_atom(Shape a, Shape b) {
-    const I beta = b.v * reciprocal(a.v), k = I(.5) * squared(a.v * reciprocal(b.v));
-    I q = b.t - beta * a.t, r = b.h - beta * a.h, c = I(2) * reciprocal(b.v);
-    return {negate(I(.5) * squared(a.v) * reciprocal(b.v)),
-            k * (b.t - I(2) * beta * a.t),
-            k * (b.h - I(2) * beta * a.h),
-            k * (b.tt - I(2) * beta * a.tt - c * squared(q)),
-            k * (b.th - I(2) * beta * a.th - c * q * r),
-            k * (b.hh - I(2) * beta * a.hh - c * squared(r))};
-}
-
-constexpr long long lo = 1732050807LL, hi = lo + 1;
-static_assert(lo * lo < 3000000000000000000LL && hi * hi > 3000000000000000000LL);
-const I root = I(lo, hi) * reciprocal(1e9);
 const I limit = I(132802) * reciprocal(100000);
 const I offset = I(338212) * reciprocal(100000);
 struct Counts {

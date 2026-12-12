@@ -18,6 +18,7 @@ SOURCES = (
     "phase_radial",
     "gap_global",
     "gap_curve",
+    "inverse",
 )
 
 
@@ -120,7 +121,7 @@ def main():
         all_lines = results[name][parts[0]][:1]
         for part in parts:
             all_lines.extend(results[name][part][1:])
-        if name.startswith(("phase_", "gap_")):
+        if name.startswith(("phase_", "gap_")) or name == "inverse":
             saved = (ROOT / (name + ".csv")).read_text(encoding="ascii").splitlines()
             records = list(csv.reader(all_lines))
             if len(records) != len(saved) or any(
