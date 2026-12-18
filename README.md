@@ -1,5 +1,16 @@
 # 二维 Lennard–Jones 二原子胞的基态相图
 
+## 按问题阅读 / Find the right result
+
+| 想核对什么 | 固定入口 |
+| --- | --- |
+| 平面二原子胞的零温基态 | [全局相图](PHASE-DIAGRAM.md) · [论文版本与源文件](paper/README.md) |
+| 固定长宽比、胞角趋零 | [小角判据和例外](ANGLE-RULES.md) |
+| 复跑区间证明与关键常数 | [复现与跨编译器核对](REPRODUCE.md) |
+| 后续三角晶格振动专题的有限代数 | [三色折叠 Lean 证书，固定研究快照](https://github.com/SHIN09-git/lj-two-site-phase-diagram/blob/7d4a615ecea912e94f6006404ee5fa6f77e57a1c/triangular-corner-microscopic-full-wall-window/lean-colour-folding/README.md) |
+
+前两项研究的是零温平面晶胞构型；振动专题是后续研究，不是原相图预印本的新版。三色折叠证书只覆盖有限代数，不覆盖整个微观稳定性分析。This index does not move files or revise scientific claims.
+
 **SHIN09-git** · 研究记录、计算机辅助证明与复算代码
 
 **英文预印本** · [完整相图、驻点和能垒（23 页）](output/pdf/two-site-landscape.pdf) · [小角转变、例外集和最短持续时间（26 页）](output/pdf/angular-switching.pdf) · [源文件与生成方法](paper/README.md)
