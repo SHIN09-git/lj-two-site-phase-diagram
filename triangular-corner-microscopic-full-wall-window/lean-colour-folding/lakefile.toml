@@ -1,0 +1,5 @@
+name = "ljColorCertificate"
+defaultTargets = ["Color"]
+
+[[lean_lib]]
+name = "Color"
