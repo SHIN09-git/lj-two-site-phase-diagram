@@ -112,3 +112,9 @@ $$
 各篇末尾或正文内列出对应的复算步骤和适用条件。涉及浮点区间的 C++ 代码要求 IEEE 754 严格运算，需禁用快速数学优化及乘加收缩。Python 作图只用于展示。证明以文中的解析估计和覆盖全部参数区间的判据为准。
 
 这些是研究记录，尚未经过同行评审。AI 辅助了数学推导、程序编写、复算与文稿整理。
+
+## 授权 / License
+
+本项目有权许可的原创研究材料采用 [MITNC-1.1](LICENSE)。[授权说明](LICENSING.md)列出了适用版本和例外。
+
+See [license scope, exceptions and covered snapshots](LICENSING.md).
