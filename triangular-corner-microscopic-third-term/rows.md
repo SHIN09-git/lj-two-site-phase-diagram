@@ -61,3 +61,22 @@ $$
 零模用 Hurwitz zeta 求 $n>N$ 的幂尾，周期量按余数类求，二次量单独求。余项指数衰减，默认取前 36 行与前 36 个倒格模；以 60 项交叉核对最小 $N$。另用有限宽的直接行和、独立密格积分及 $I_0,I_2$ 的已知值检查行系数、平移差和谱积分。$I_\gamma$ 采用半余弦变换 $2\cos(\pi u/(2\omega))/(1-(u/\omega)^2)$，在可去奇点改写为 sinc。
 
 运行 `python -B row_sum.py`（NumPy、SciPy）重建表。以上是双精度控制，未将截断误差写成严格区间。[主定理](sharp.md)不依赖数表。
+
+## 4. 单独检查 $q=4$ 的下一项
+
+[有限部公式](logarithm.md)按 $p=10$ 给出 $\mathcal D_4=0.1160526781134$，$\mathcal C_4=-0.1212184544125$。故在表中应以 $\mathcal D_4-\mathcal C_4/\log\sqrt N$ 与 $D_{\rm trial}$ 比较。未用上表拟合任何系数。
+
+![10–4 势的相对偏差，对数首项与加入有限部之后的六点比较](log_comparison.png)
+
+[六行原数](log_comparison.csv)中的相对偏差为行和结果除以各自预测再减一。最小周期的偏差由 28.59% 降至 0.0933%，最大周期由 15.39% 降至 0.00134%。图中两轴均为对数刻度。这里检验的是**谐波试探均值**。单独的余量在有限 $N$ 下仍可能依赖取样平移。
+
+运行 `python -B log_term.py`（另需 mpmath），再用 `python -B plot_log.py`（Matplotlib）出图。前一个脚本用 $Z_s=6\zeta(s)L_{-3}(s)$ 的 Laurent 展开求 $F_0$，以不同的热核拆分复核。具体地，将同色格的 Mellin 积分在 1 处分开，小时间部分用 Poisson 求和，得
+
+$$
+ F_0=-1+\frac{\pi\gamma_E}{3\Omega}
+ +\sum_{v\in\Lambda_0\setminus0}\frac{e^{-|v|^2}}{|v|^2}
+ +\frac{\pi}{3\Omega}\sum_{\xi\in\Lambda_0^*\setminus0} E_1(|\xi|^2/4),
+ \qquad E_1(x)=\int_x^\infty e^{-t}\frac{dt}{t}.
+$$
+
+两种实现给 $F_0\simeq-0.18514660253$。谱矩导数在积分内乘 $\log|u|$，以原谱矩的中心差分复核。表格使用已舍入的 `averaged.csv`，保留多位只为方便检查差值。
