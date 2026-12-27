@@ -71,6 +71,9 @@ def check():
     t = left.union(right)
     print("tau = sigma at",t,"C_Z/C",(1+2*t)/(1-t))
     assert physical(12,"2.4")<left<right<physical(12,"2.3")
+    le,re = R(".13292676456115458284"),R(".13292676456115458285")
+    assert shoot(le)["x"]<R(".5")<shoot(re)["x"]
+    print("gluing threshold",le.union(re))
     # Deficit and derivative at the onset from theta>0.
     for exponent in [4,7,10]:
         t = R(10)**(-exponent)
