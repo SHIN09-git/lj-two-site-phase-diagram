@@ -151,11 +151,7 @@ def c0(t):
     return PI.sqrt()*(zt-R(".5")).gamma()/(3*zt.gamma()*AREA**(t+1))
 
 
-def rows(n,prm,blocks):
-    """Enclose all rows 0 <= |l| < n. Negative rows have equal contributions."""
-    now,a,d = prm[:3]
-    m = R(n).sqrt()
-    powers = (Q,P,Q+2,P+2)
+def row_factory(powers):
     rel = R("1e-22")
     rate = 2*PI*(R(3)/4)*AREA/3
     assert 2*(R(16)/7)**6*(-49*rate).exp()/(1-(-rate).exp()) < rel
@@ -177,6 +173,15 @@ def rows(n,prm,blocks):
                 a0 += add
                 a1 += add if j%3==0 else -add/2
         return a0,a1
+    return channels,rel
+
+
+def rows(n,prm,blocks):
+    """Enclose all rows 0 <= |l| < n. Negative rows have equal contributions."""
+    now,a,d = prm[:3]
+    m = R(n).sqrt()
+    powers = (Q,P,Q+2,P+2)
+    channels,rel = row_factory(powers)
     total = [R(0) for _ in range(4)]
     for l in range(n):
         r = R(max(l,1))
