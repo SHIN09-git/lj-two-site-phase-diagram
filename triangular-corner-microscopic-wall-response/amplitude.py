@@ -197,6 +197,11 @@ BRACKETS = {
 if __name__=="__main__":
     if not __debug__ or sys.argv[1:] not in ([],["--rebuild"]):
         raise SystemExit("Use python -B amplitude.py [--rebuild] without -O.")
+    # Uniform nonnegative vertical residual from N=24576 to the limiting spacing.
+    from verify_sign import e
+    lower_params = parameters(24576)
+    tau_hull = lower_params[0].union(e(P)/e(Q))
+    nonnegative_q(24576,(tau_hull,*lower_params[1:]))
     for n,(bounds,upper) in BRACKETS.items():
         prm = parameters(n)
         stats = statistics(n,prm)
