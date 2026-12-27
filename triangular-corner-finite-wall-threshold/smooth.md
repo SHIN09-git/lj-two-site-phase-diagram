@@ -2,6 +2,8 @@
 
 接续[精确冻结子问题和连续模型第三项](README.md)。固定球帽，或取[二次端部损失](cap.md)的蚀缩帽。以下记 $B=H(0)>0$，$\rho=|U|$，$d(\rho)=B^2-H(\rho)^2=\kappa\rho^2+O(\rho^4)$，$\kappa>0$。假设水平可行域有界且 $d(\rho)\ge c\rho^2$，这两类帽均满足。取质量 $m=\epsilon^{-2}$。这是连续固定水平投影模型，未对有限原子胞作同阶断言。
 
+[后续的真原子比较](../triangular-corner-microscopic-wall-response/README.md)对球帽另证了冻结与松弛的最小能之差，允许整个格点分辨窗口。
+
 ## 1. 结果和闭式
 
 写 $\omega=\sqrt{2/(9h)}$，$a_0=\pi/(2\omega)$，$v_m=2B^2/9$。单墙法向尺度为 $s=z/\epsilon$，墙内 $|s|\le a_0$，
