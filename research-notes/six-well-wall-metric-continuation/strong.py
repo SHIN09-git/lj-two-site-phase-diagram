@@ -14,12 +14,12 @@ def sinc(x):
     return x.unary(val,slope)
 
 
-def trig(w,x):
+def trig(w,x,sinc=sinc):
     # sin(w x)/w and (cos(w x)-1)/w^2, also defined at w=0.
     return x*sinc(x*w), -(x*sinc(x*w/2))**2/2
 
 
-def system(w,z,x,y):
+def system(w,z,x,y,sinc=sinc):
     r=w*w
     C=(4-3*r*r).sqrt()
     Z,X,Y=D(z,a=1),D(x,b=1),D(y,c=1)
@@ -29,8 +29,8 @@ def system(w,z,x,y):
     q=l*r/C
     E=nu*l*sinc(q)-(3-u)*r*(l/C*sinc(q/2))**2/2
     B=(3-u)*q/C*sinc(q)-nu*q.sin_cos()[1]
-    sx,cx=trig(w,X)
-    sy,cy=trig(w,Y)
+    sx,cx=trig(w,X,sinc)
+    sy,cy=trig(w,Y,sinc)
     A=3+B*r*w*Y/2
     f=Z-E+B*w*Y/2
     g=(1+u)*sx-nu*w*(1+cx*r)-2*A*sy/3-B*w*(3+2*cy*r)/3
